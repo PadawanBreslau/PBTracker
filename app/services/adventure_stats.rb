@@ -1,6 +1,8 @@
 class AdventureStats
-  def initialize(account)
-    @adventures = account.adventures.order(start_date: :desc).to_a
+  def initialize(account, discipline: nil)
+    adventures = account.adventures
+    adventures = adventures.where(discipline: discipline) if Adventure.disciplines.key?(discipline)
+    @adventures = adventures.order(start_date: :desc).to_a
   end
 
   def as_json(*)

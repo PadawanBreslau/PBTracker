@@ -12,7 +12,9 @@ Rails.application.routes.draw do
         get "media/:attachment_id", to: "media#show", as: :media
         delete "media/:attachment_id", to: "media#destroy", as: :remove_media
       end
-      resources :plans, only: [ :index, :show, :create, :update, :destroy ]
+      resources :plans, only: [ :index, :show, :create, :update, :destroy ] do
+        post :complete, on: :member
+      end
       get :stats, to: "stats#index"
     end
   end

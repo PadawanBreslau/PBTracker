@@ -23,6 +23,11 @@ module Api
         head :no_content
       end
 
+      def complete
+        adventure = PlanCompletion.call(plan)
+        render json: AdventureBlueprint.render_as_hash(adventure, view: :detail), status: :created
+      end
+
       private
 
       def plan

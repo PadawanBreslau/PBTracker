@@ -41,4 +41,16 @@ RSpec.describe "Plans API and pages", type: :request do
     delete "/api/v1/plans/#{plan.id}", headers: { "ACCEPT" => "application/json" }
     expect(response).to have_http_status(:not_found)
   end
+
+  it "moves a planned route and its private file into the adventure log" do
+    plan = account.plans.create!(name: "Finish this ride", discipline: :bike,
+                                 start_date: Date.new(2027, 7, 1))
+    plan.route.attach(fixture_file_upload("sample_route.gpx", "application/gpx+xml"))
+    post "/api/v1/plans/#{plan.id}/complete"
+
+    expect(response).to have_http_status(:created)
+    expect(response.parsed_body["name"]).to eq("Finish this ride")
+    expect(account.plans.exists?(plan.id)).to be(false)
+    expect(account.adventures.last.route).to be_attached
+  end
 end
