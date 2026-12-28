@@ -41,6 +41,11 @@ gem "inertia_rails", "~> 3.24"
 
 # Brings Rails named routes to javascript
 gem "typelizer"
+gem "devise", "~> 5.0"
+gem "blueprinter", "~> 1.3"
+gem "gpx_doctor", "~> 0.8"
+gem "fit_doctor", "~> 0.3"
+gem "pg", "~> 1.7"
 
 group :development, :test do
   # See https://guides.rubyonrails.org/debugging_rails_applications.html#debugging-with-the-debug-gem
