@@ -1,0 +1,298 @@
+<!DOCTYPE html><html lang="pl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dodaj media — Waymark</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#0EA5E9',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'warning': '#B86B11',
+        'on-warning': '#141414',
+        'light-primary': '#014AE5',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0039B5',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#006093',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#CCE5FF',
+        'light-on-secondary-container': '#003351',
+        'light-tertiary': '#0F766E',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#CCFBF1',
+        'light-on-tertiary-container': '#134E4A',
+        'light-error': '#B41340',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDADC',
+        'light-on-error-container': '#67001F',
+        'light-background': '#F7FAFF',
+        'light-on-background': '#0F172A',
+        'light-surface': '#F7FAFF',
+        'light-surface-dim': '#DCE6F7',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EFF4FF',
+        'light-surface-container': '#E6EEFF',
+        'light-surface-container-high': '#DCE6FA',
+        'light-surface-container-highest': '#D1DDF5',
+        'light-on-surface': '#0F172A',
+        'light-surface-variant': '#DCE8FF',
+        'light-on-surface-variant': '#334155',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#CBD5E1',
+        'light-inverse-surface': '#0F172A',
+        'light-inverse-on-surface': '#F1F5F9',
+        'light-inverse-primary': '#91A7FF',
+        'dark-primary': '#95AAFF',
+        'dark-on-primary': '#00247D',
+        'dark-primary-container': '#0C4DE8',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#51B0F6',
+        'dark-on-secondary': '#002D47',
+        'dark-secondary-container': '#006398',
+        'dark-on-secondary-container': '#F4F8FF',
+        'dark-tertiary': '#5EEAD4',
+        'dark-on-tertiary': '#042F2E',
+        'dark-tertiary-container': '#115E59',
+        'dark-on-tertiary-container': '#CCFBF1',
+        'dark-error': '#FF6E84',
+        'dark-on-error': '#490013',
+        'dark-error-container': '#A70138',
+        'dark-on-error-container': '#FFB2B9',
+        'dark-background': '#0B1120',
+        'dark-on-background': '#E2E8F0',
+        'dark-surface': '#0B1120',
+        'dark-surface-dim': '#0B1120',
+        'dark-surface-bright': '#1E293B',
+        'dark-surface-container-lowest': '#070B14',
+        'dark-surface-container-low': '#111827',
+        'dark-surface-container': '#1E293B',
+        'dark-surface-container-high': '#273549',
+        'dark-surface-container-highest': '#334155',
+        'dark-on-surface': '#E2E8F0',
+        'dark-surface-variant': '#1E293B',
+        'dark-on-surface-variant': '#CBD5E1',
+        'dark-outline': '#94A3B8',
+        'dark-outline-variant': '#334155',
+        'dark-inverse-surface': '#F8FAFC',
+        'dark-inverse-on-surface': '#1E293B',
+        'dark-inverse-primary': '#014AE5',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Bitter"', 'sans-serif'],
+        'headline': ['"Bitter"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <!-- Modal Overlay Backdrop over Subtle Topographic Grid -->
+  <div class="min-h-[1024px] w-full relative bg-light-surface-container-low flex items-center justify-center p-gutter-xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <svg class="absolute inset-0 w-full h-full pointer-events-none select-none opacity-60" viewBox="0 0 1280 1024" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <pattern id="modal-bg-grid" width="80" height="80" patternUnits="userSpaceOnUse">
+          <path d="M 80 0 L 0 0 0 80" fill="none" stroke="#DCE8FF" stroke-width="0.75"></path>
+        </pattern>
+      </defs>
+      <rect width="1280" height="1024" fill="url(#modal-bg-grid)"></rect>
+      <path d="M 140 520 C 320 420, 520 560, 740 460 C 920 380, 1080 490, 1200 410" fill="none" stroke="#014AE5" stroke-width="3" opacity="0.25"></path>
+    </svg>
+
+    <!-- Scrim -->
+    <div class="absolute inset-0 bg-light-on-surface/35 pointer-events-none"></div>
+
+    <!-- Centered Add Media Modal Dialog -->
+    <section role="dialog" aria-modal="true" aria-labelledby="add-media-heading" class="relative z-10 w-full max-w-[560px] bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-xl flex flex-col gap-gutter-lg">
+      <!-- Modal Header -->
+      <header class="flex items-start justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 id="add-media-heading" class="font-headline text-headline-md text-light-on-surface">Dodaj media do przygody</h1>
+          <p class="font-body text-body-md text-light-on-surface-variant">Pętla szutrowa Cascade Locks · 14 paź 2026</p>
+        </div>
+        <a href="../adventure-map/AdventureMap.html" aria-label="Zamknij okno" class="w-8 h-8 rounded flex items-center justify-center text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+        </a>
+      </header>
+
+      <!-- Dropzone -->
+      <label for="modal-upload-input" class="border border-dashed border-light-outline rounded-md bg-light-surface-container-low p-gutter-lg flex flex-col items-center justify-center gap-gutter-xs text-center cursor-pointer hover:border-light-primary transition-colors duration-state-change">
+        <div class="w-10 h-10 rounded-md bg-light-surface-variant text-light-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">add_photo_alternate</span>
+        </div>
+        <span class="font-title text-title-md text-light-on-surface">Upuść zdjęcia lub wideo tutaj albo wybierz z dysku</span>
+        <span class="font-body text-body-md text-light-on-surface-variant">JPG, PNG, HEIC, MP4, MOV — zapisywane lokalnie przy śladzie</span>
+        <input id="modal-upload-input" type="file" accept="image/*,video/*" multiple onchange="addStagedMedia(this)" class="sr-only">
+      </label>
+
+      <!-- Staged Media List -->
+      <div class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <span class="font-label text-label-md text-light-on-surface">Wybrane pliki</span>
+          <span id="staged-count" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">2 pliki</span>
+        </div>
+
+        <ul id="staged-media-list" class="flex flex-col gap-gutter-xs">
+          <li class="flex items-center justify-between gap-gutter-md px-gutter-md py-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant">
+            <div class="flex items-center gap-gutter-sm min-w-0">
+              <span class="material-symbols-outlined text-[18px] text-light-primary shrink-0" aria-hidden="true">image</span>
+              <div class="flex flex-col min-w-0">
+                <span class="font-mono text-mono-sm text-light-on-surface truncate">ridge_overlook_1042.jpg</span>
+                <span class="font-label text-label-sm text-light-on-surface-variant">3,8 MB · Zdjęcie</span>
+              </div>
+            </div>
+            <button type="button" onclick="removeMediaItem(this)" aria-label="Usuń plik" class="text-light-on-surface-variant hover:text-light-error cursor-pointer shrink-0">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
+            </button>
+          </li>
+
+          <li class="flex items-center justify-between gap-gutter-md px-gutter-md py-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant">
+            <div class="flex items-center gap-gutter-sm min-w-0">
+              <span class="material-symbols-outlined text-[18px] text-light-primary shrink-0" aria-hidden="true">videocam</span>
+              <div class="flex flex-col min-w-0">
+                <span class="font-mono text-mono-sm text-light-on-surface truncate">columbia_descent_clip.mp4</span>
+                <span class="font-label text-label-sm text-light-on-surface-variant">18,4 MB · Wideo</span>
+              </div>
+            </div>
+            <button type="button" onclick="removeMediaItem(this)" aria-label="Usuń plik" class="text-light-on-surface-variant hover:text-light-error cursor-pointer shrink-0">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
+            </button>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Optional Caption -->
+      <div class="flex flex-col gap-gutter-xs">
+        <label for="media-note" class="font-label text-label-md text-light-on-surface">Podpis lub notatka z trasy (opcjonalnie)</label>
+        <input id="media-note" type="text" placeholder="np. Czysty widok na Mt. Hood z 64. kilometra" class="w-full px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest border border-light-outline-variant font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-0">
+      </div>
+
+      <!-- Footer Actions -->
+      <footer class="pt-gutter-md border-t border-light-outline-variant flex items-center justify-end gap-gutter-sm">
+        <a href="../adventure-map/AdventureMap.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Anuluj</span>
+        </a>
+        <a href="../adventure-map/AdventureMap.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Zapisz media</span>
+        </a>
+      </footer>
+    </section>
+  </div>
+
+  <script>
+    function formatPliki(n) {
+      if (n === 1) return '1 plik';
+      const mod10 = n % 10;
+      const mod100 = n % 100;
+      if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return `${n} pliki`;
+      return `${n} plików`;
+    }
+
+    function updateStagedCount() {
+      const count = document.querySelectorAll('#staged-media-list li').length;
+      document.getElementById('staged-count').textContent = formatPliki(count);
+    }
+
+    function removeMediaItem(btn) {
+      btn.closest('li').remove();
+      updateStagedCount();
+    }
+
+    function addStagedMedia(input) {
+      if (!input.files || input.files.length === 0) return;
+      const list = document.getElementById('staged-media-list');
+      Array.from(input.files).forEach((file) => {
+        const isVideo = file.type.startsWith('video/');
+        const mb = (file.size / (1024 * 1024)).toFixed(1).replace('.', ',');
+        const li = document.createElement('li');
+        li.className = 'flex items-center justify-between gap-gutter-md px-gutter-md py-gutter-sm rounded bg-light-surface-container-low border border-light-primary';
+        li.innerHTML = `
+          <div class="flex items-center gap-gutter-sm min-w-0">
+            <span class="material-symbols-outlined text-[18px] text-light-primary shrink-0" aria-hidden="true">${isVideo ? 'videocam' : 'image'}</span>
+            <div class="flex flex-col min-w-0">
+              <span class="font-mono text-mono-sm text-light-on-surface truncate">${file.name}</span>
+              <span class="font-label text-label-sm text-light-on-surface-variant">${mb} MB · ${isVideo ? 'Wideo' : 'Zdjęcie'}</span>
+            </div>
+          </div>
+          <button type="button" onclick="removeMediaItem(this)" aria-label="Usuń plik" class="text-light-on-surface-variant hover:text-light-error cursor-pointer shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
+          </button>
+        `;
+        list.prepend(li);
+      });
+      updateStagedCount();
+    }
+  </script>
+
+
+</body></html>

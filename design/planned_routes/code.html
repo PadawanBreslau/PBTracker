@@ -1,0 +1,570 @@
+<!DOCTYPE html><html lang="pl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Planowane trasy — Waymark</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#0EA5E9',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'warning': '#B86B11',
+        'on-warning': '#141414',
+        'light-primary': '#014AE5',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0039B5',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#006093',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#CCE5FF',
+        'light-on-secondary-container': '#003351',
+        'light-tertiary': '#0F766E',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#CCFBF1',
+        'light-on-tertiary-container': '#134E4A',
+        'light-error': '#B41340',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDADC',
+        'light-on-error-container': '#67001F',
+        'light-background': '#F7FAFF',
+        'light-on-background': '#0F172A',
+        'light-surface': '#F7FAFF',
+        'light-surface-dim': '#DCE6F7',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EFF4FF',
+        'light-surface-container': '#E6EEFF',
+        'light-surface-container-high': '#DCE6FA',
+        'light-surface-container-highest': '#D1DDF5',
+        'light-on-surface': '#0F172A',
+        'light-surface-variant': '#DCE8FF',
+        'light-on-surface-variant': '#334155',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#CBD5E1',
+        'light-inverse-surface': '#0F172A',
+        'light-inverse-on-surface': '#F1F5F9',
+        'light-inverse-primary': '#91A7FF',
+        'dark-primary': '#95AAFF',
+        'dark-on-primary': '#00247D',
+        'dark-primary-container': '#0C4DE8',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#51B0F6',
+        'dark-on-secondary': '#002D47',
+        'dark-secondary-container': '#006398',
+        'dark-on-secondary-container': '#F4F8FF',
+        'dark-tertiary': '#5EEAD4',
+        'dark-on-tertiary': '#042F2E',
+        'dark-tertiary-container': '#115E59',
+        'dark-on-tertiary-container': '#CCFBF1',
+        'dark-error': '#FF6E84',
+        'dark-on-error': '#490013',
+        'dark-error-container': '#A70138',
+        'dark-on-error-container': '#FFB2B9',
+        'dark-background': '#0B1120',
+        'dark-on-background': '#E2E8F0',
+        'dark-surface': '#0B1120',
+        'dark-surface-dim': '#0B1120',
+        'dark-surface-bright': '#1E293B',
+        'dark-surface-container-lowest': '#070B14',
+        'dark-surface-container-low': '#111827',
+        'dark-surface-container': '#1E293B',
+        'dark-surface-container-high': '#273549',
+        'dark-surface-container-highest': '#334155',
+        'dark-on-surface': '#E2E8F0',
+        'dark-surface-variant': '#1E293B',
+        'dark-on-surface-variant': '#CBD5E1',
+        'dark-outline': '#94A3B8',
+        'dark-outline-variant': '#334155',
+        'dark-inverse-surface': '#F8FAFC',
+        'dark-inverse-on-surface': '#1E293B',
+        'dark-inverse-primary': '#014AE5',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Bitter"', 'sans-serif'],
+        'headline': ['"Bitter"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-row w-full" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Persistent Left Navigation Rail (220px) -->
+    <aside class="w-[220px] shrink-0 min-h-[1024px] bg-light-surface-container-lowest border-r border-light-outline-variant flex flex-col justify-between p-gutter-md" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-lg">
+        <!-- Brand Mark -->
+        <div class="flex items-center gap-gutter-sm px-gutter-sm pt-gutter-xs">
+          <div class="w-8 h-8 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">explore</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-lg text-light-on-surface leading-none">Waymark</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant">Osobisty Atlas</span>
+          </div>
+        </div>
+
+        <!-- Primary Action -->
+        <a href="../activity-log/ActivityLog.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">upload_file</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Wgraj GPX</span>
+        </a>
+
+        <!-- Navigation Links -->
+        <nav aria-label="Nawigacja główna" class="flex flex-col gap-gutter-xs">
+          <a href="../personal-bests/PersonalBests.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">emoji_events</span>
+            <span>Rekordy życiowe</span>
+          </a>
+          <a href="../adventure-map/AdventureMap.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">map</span>
+            <span>Mapa przygód</span>
+          </a>
+          <a href="../activity-log/ActivityLog.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">route</span>
+            <span>Wgraj i dziennik</span>
+          </a>
+          <a href="Plans.html" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded bg-light-surface-variant text-light-primary font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">event_note</span>
+            <span>Plany</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Solo Athlete Footer -->
+      <div class="pt-gutter-md border-t border-light-outline-variant flex items-center gap-gutter-sm px-gutter-xs">
+        <div class="w-8 h-8 rounded-full bg-light-surface-container text-light-primary border border-light-outline-variant flex items-center justify-center shrink-0">
+          <span class="font-label text-label-md">AM</span>
+        </div>
+        <div class="flex flex-col min-w-0">
+          <span class="font-label text-label-lg text-light-on-surface">Alex Mercer</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant">Dziennik solo · 2026</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 min-h-[1024px] p-gutter-xl flex flex-col gap-gutter-lg max-w-[1060px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <!-- Page Header -->
+      <header class="flex items-end justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 class="font-headline text-headline-lg text-light-on-surface">Planowane trasy</h1>
+          <p class="font-body text-body-md text-light-on-surface-variant">Zaplanuj nadchodzące przejazdy, wyprawy bikepackingowe i biegi terenowe — z wyznaczoną datą lub jako otwartą listę życzeń.</p>
+        </div>
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="togglePlanForm()" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change cursor-pointer shrink-0">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Dodaj plan trasy</span>
+        </button>
+      </header>
+
+      <!-- Inline Add Planned Route Form -->
+      <section id="plan-form-card" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-md">
+          <h2 class="font-headline text-title-lg text-light-on-surface">Nowy plan trasy</h2>
+          <span class="font-label text-label-sm text-light-on-surface-variant">Zostaw daty puste dla listy życzeń lub ustaw pojedynczą datę / zakres dat</span>
+        </div>
+
+        <form onsubmit="addPlannedRoute(event)" class="grid grid-cols-12 gap-gutter-md items-end">
+          <div class="col-span-5 flex flex-col gap-gutter-xs">
+            <label for="plan-name" class="font-label text-label-md text-light-on-surface">Nazwa trasy</label>
+            <input id="plan-name" type="text" required placeholder="np. Pętla Three Sisters Wilderness" class="w-full px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest border border-light-outline-variant font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-0">
+          </div>
+
+          <div class="col-span-3 flex flex-col gap-gutter-xs">
+            <label for="plan-sport" class="font-label text-label-md text-light-on-surface">Dyscyplina</label>
+            <select id="plan-sport" class="w-full px-gutter-sm py-gutter-sm rounded bg-light-surface-container-lowest border border-light-outline-variant font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-0">
+              <option value="Rower">Rower</option>
+              <option value="Bikepacking">Bikepacking</option>
+              <option value="Pieszo">Pieszo</option>
+            </select>
+          </div>
+
+          <div class="col-span-2 flex flex-col gap-gutter-xs">
+            <label for="plan-distance" class="font-label text-label-md text-light-on-surface">Dystans (km)</label>
+            <input id="plan-distance" type="number" min="1" step="0.1" required placeholder="95" class="w-full px-gutter-sm py-gutter-sm rounded bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-0">
+          </div>
+
+          <div class="col-span-2 flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-light-on-surface">Plik GPX / FIT</span>
+            <label for="plan-file" class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-sm py-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant hover:border-light-primary font-label text-label-md text-light-on-surface cursor-pointer transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[16px] text-light-primary" aria-hidden="true">attach_file</span>
+              <span id="plan-file-label" class="truncate">Załącz plik</span>
+            </label>
+            <input id="plan-file" type="file" accept=".gpx,.fit" onchange="updateFormFileLabel(this)" class="sr-only">
+          </div>
+
+          <div class="col-span-4 flex flex-col gap-gutter-xs">
+            <label for="plan-start-date" class="font-label text-label-md text-light-on-surface">Data startu (opcjonalnie)</label>
+            <input id="plan-start-date" type="date" class="w-full px-gutter-sm py-gutter-sm rounded bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-sm text-light-on-surface focus:border-light-primary focus:ring-0">
+          </div>
+
+          <div class="col-span-4 flex flex-col gap-gutter-xs">
+            <label for="plan-end-date" class="font-label text-label-md text-light-on-surface">Data końca (opcjonalnie, zakres)</label>
+            <input id="plan-end-date" type="date" class="w-full px-gutter-sm py-gutter-sm rounded bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-sm text-light-on-surface focus:border-light-primary focus:ring-0">
+          </div>
+
+          <div class="col-span-4">
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change cursor-pointer">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Zapisz plan</span>
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Filter Chips -->
+      <div class="flex flex-wrap items-center gap-gutter-sm" role="group" aria-label="Filtruj planowane trasy">
+        <button data-component-id="chip-filter-selected" data-component-type="chip" data-component-variant="filter" type="button" aria-pressed="true" onclick="filterPlans(&#39;all&#39;, this)" class="plan-chip inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded-full bg-light-primary text-light-on-primary border border-light-primary transition-colors duration-state-change cursor-pointer">
+          <span data-design-text-token="label-md" class="font-label text-label-md">Wszystkie plany</span>
+        </button>
+        <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" aria-pressed="false" onclick="filterPlans(&#39;scheduled&#39;, this)" class="plan-chip inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change cursor-pointer">
+          <span data-design-text-token="label-md" class="font-label text-label-md">Zaplanowane</span>
+        </button>
+        <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" aria-pressed="false" onclick="filterPlans(&#39;wishlist&#39;, this)" class="plan-chip inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change cursor-pointer">
+          <span data-design-text-token="label-md" class="font-label text-label-md">Lista życzeń (bez daty)</span>
+        </button>
+      </div>
+
+      <!-- Scheduled Routes Section -->
+      <section id="scheduled-section" class="flex flex-col gap-gutter-md">
+        <div class="flex items-baseline justify-between">
+          <h2 class="font-headline text-headline-md text-light-on-surface">Zaplanowane</h2>
+          <span class="font-label text-label-md text-light-on-surface-variant">Z wyznaczonym terminem</span>
+        </div>
+
+        <div id="scheduled-grid" class="grid grid-cols-3 gap-gutter-md items-stretch">
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-schedule="scheduled" class="plan-card h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <div>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Hood River Gravel Classic</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Rower szutrowy</p>
+              </div>
+              <span class="px-gutter-sm py-0.5 rounded-sm bg-light-secondary-container text-light-on-secondary-container font-mono text-mono-sm tabular-nums shrink-0">16 maj 2027</span>
+            </header>
+            <div class="flex items-baseline gap-gutter-md">
+              <p data-design-text-token="mono-lg" class="font-mono text-mono-lg text-light-primary tabular-nums">128,0 km</p>
+              <p data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">+2 450 m</p>
+            </div>
+            <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+              <span class="inline-flex items-center gap-1 font-mono text-mono-sm text-light-on-surface-variant truncate">
+                <span class="material-symbols-outlined text-[14px] text-light-primary" aria-hidden="true">attach_file</span>
+                <span>hood-river.gpx</span>
+              </span>
+              <a href="../plan-detail/PlanDetail.html" class="font-label text-label-lg text-light-primary hover:underline shrink-0">Zobacz mapę</a>
+            </footer>
+          </article>
+
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-schedule="scheduled" class="plan-card h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <header class="flex flex-wrap items-start justify-between gap-gutter-sm">
+              <div class="min-w-0">
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Oregon Outback Bikepack</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Bikepacking · 4 dni</p>
+              </div>
+              <span class="px-gutter-sm py-0.5 rounded-sm bg-light-secondary-container text-light-on-secondary-container font-mono text-mono-sm tabular-nums shrink-0">24–27 cze 2027</span>
+            </header>
+            <div class="flex items-baseline gap-gutter-md">
+              <p data-design-text-token="mono-lg" class="font-mono text-mono-lg text-light-primary tabular-nums">360,0 km</p>
+              <p data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">+4 100 m</p>
+            </div>
+            <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+              <span class="inline-flex items-center gap-1 font-mono text-mono-sm text-light-on-surface-variant truncate">
+                <span class="material-symbols-outlined text-[14px] text-light-primary" aria-hidden="true">attach_file</span>
+                <span>oregon-outback.fit</span>
+              </span>
+              <a href="../plan-detail/PlanDetail.html" class="font-label text-label-lg text-light-primary hover:underline shrink-0">Zobacz mapę</a>
+            </footer>
+          </article>
+
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-schedule="scheduled" class="plan-card h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <header class="flex flex-wrap items-start justify-between gap-gutter-sm">
+              <div class="min-w-0">
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Loowit Trail Circumnavigation</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Bieg górski (pieszo)</p>
+              </div>
+              <span class="px-gutter-sm py-0.5 rounded-sm bg-light-secondary-container text-light-on-secondary-container font-mono text-mono-sm tabular-nums shrink-0">14 sie 2027</span>
+            </header>
+            <div class="flex items-baseline gap-gutter-md">
+              <p data-design-text-token="mono-lg" class="font-mono text-mono-lg text-light-primary tabular-nums">51,5 km</p>
+              <p data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">+2 180 m</p>
+            </div>
+            <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+              <label class="inline-flex items-center gap-1 font-label text-label-sm text-light-on-surface-variant hover:text-light-primary cursor-pointer">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">upload_file</span>
+                <span class="card-file-text">Załącz GPX/FIT</span>
+                <input type="file" accept=".gpx,.fit" onchange="attachCardFile(this)" class="sr-only">
+              </label>
+              <a href="../plan-detail/PlanDetail.html" class="font-label text-label-lg text-light-primary hover:underline shrink-0">Zobacz mapę</a>
+            </footer>
+          </article>
+        </div>
+      </section>
+
+      <!-- Unscheduled Wishlist Section -->
+      <section id="wishlist-section" class="flex flex-col gap-gutter-md">
+        <div class="flex items-baseline justify-between">
+          <h2 class="font-headline text-headline-md text-light-on-surface">Lista życzeń</h2>
+          <span class="font-label text-label-md text-light-on-surface-variant">Otwarte pomysły bez ustalonej daty</span>
+        </div>
+
+        <div id="wishlist-grid" class="grid grid-cols-3 gap-gutter-md items-stretch">
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-schedule="wishlist" class="plan-card h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <div class="min-w-0">
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">San Juan Islands Ferry Loop</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Bikepacking</p>
+              </div>
+              <span class="px-gutter-sm py-0.5 rounded-sm bg-light-surface-container text-light-on-surface-variant font-label text-label-sm shrink-0">Bez daty</span>
+            </header>
+            <div class="flex items-baseline gap-gutter-md">
+              <p data-design-text-token="mono-lg" class="font-mono text-mono-lg text-light-on-surface tabular-nums">154,0 km</p>
+              <p data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">+1 920 m</p>
+            </div>
+            <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+              <label class="inline-flex items-center gap-1 font-label text-label-sm text-light-on-surface-variant hover:text-light-primary cursor-pointer">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">upload_file</span>
+                <span class="card-file-text">Załącz GPX/FIT</span>
+                <input type="file" accept=".gpx,.fit" onchange="attachCardFile(this)" class="sr-only">
+              </label>
+              <div class="flex items-center gap-gutter-sm shrink-0">
+                <button type="button" onclick="assignQuickDate(this)" class="font-label text-label-md text-light-on-surface-variant hover:text-light-primary cursor-pointer">Ustaw datę</button>
+                <a href="../plan-detail/PlanDetail.html" class="font-label text-label-lg text-light-primary hover:underline">Zobacz mapę</a>
+              </div>
+            </footer>
+          </article>
+
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-schedule="wishlist" class="plan-card h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <div class="min-w-0">
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Marys Peak Gravel Ascent</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Rower szutrowy</p>
+              </div>
+              <span class="px-gutter-sm py-0.5 rounded-sm bg-light-surface-container text-light-on-surface-variant font-label text-label-sm shrink-0">Bez daty</span>
+            </header>
+            <div class="flex items-baseline gap-gutter-md">
+              <p data-design-text-token="mono-lg" class="font-mono text-mono-lg text-light-on-surface tabular-nums">78,4 km</p>
+              <p data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">+1 640 m</p>
+            </div>
+            <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+              <span class="inline-flex items-center gap-1 font-mono text-mono-sm text-light-on-surface-variant truncate">
+                <span class="material-symbols-outlined text-[14px] text-light-primary" aria-hidden="true">attach_file</span>
+                <span>marys-peak.gpx</span>
+              </span>
+              <div class="flex items-center gap-gutter-sm shrink-0">
+                <button type="button" onclick="assignQuickDate(this)" class="font-label text-label-md text-light-on-surface-variant hover:text-light-primary cursor-pointer">Ustaw datę</button>
+                <a href="../plan-detail/PlanDetail.html" class="font-label text-label-lg text-light-primary hover:underline">Zobacz mapę</a>
+              </div>
+            </footer>
+          </article>
+
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-schedule="wishlist" class="plan-card h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <div class="min-w-0">
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Enchantments Through-Hike</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Wędrówka (pieszo)</p>
+              </div>
+              <span class="px-gutter-sm py-0.5 rounded-sm bg-light-surface-container text-light-on-surface-variant font-label text-label-sm shrink-0">Bez daty</span>
+            </header>
+            <div class="flex items-baseline gap-gutter-md">
+              <p data-design-text-token="mono-lg" class="font-mono text-mono-lg text-light-on-surface tabular-nums">30,2 km</p>
+              <p data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">+1 490 m</p>
+            </div>
+            <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+              <label class="inline-flex items-center gap-1 font-label text-label-sm text-light-on-surface-variant hover:text-light-primary cursor-pointer">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">upload_file</span>
+                <span class="card-file-text">Załącz GPX/FIT</span>
+                <input type="file" accept=".gpx,.fit" onchange="attachCardFile(this)" class="sr-only">
+              </label>
+              <div class="flex items-center gap-gutter-sm shrink-0">
+                <button type="button" onclick="assignQuickDate(this)" class="font-label text-label-md text-light-on-surface-variant hover:text-light-primary cursor-pointer">Ustaw datę</button>
+                <a href="../plan-detail/PlanDetail.html" class="font-label text-label-lg text-light-primary hover:underline">Zobacz mapę</a>
+              </div>
+            </footer>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    function togglePlanForm() {
+      const card = document.getElementById('plan-form-card');
+      card.hidden = !card.hidden;
+      if (!card.hidden) {
+        document.getElementById('plan-name').focus();
+      }
+    }
+
+    function updateFormFileLabel(input) {
+      const label = document.getElementById('plan-file-label');
+      label.textContent = input.files && input.files[0] ? input.files[0].name : 'Załącz plik';
+    }
+
+    function attachCardFile(input) {
+      if (!input.files || !input.files[0]) return;
+      const labelSpan = input.closest('label').querySelector('.card-file-text');
+      labelSpan.textContent = input.files[0].name;
+      labelSpan.classList.add('font-mono', 'text-light-primary');
+    }
+
+    function formatDateLabel(isoDate) {
+      const dt = new Date(isoDate + 'T12:00:00');
+      return dt.toLocaleDateString('pl-PL', { day: 'numeric', month: 'short', year: 'numeric' });
+    }
+
+    function formatDateRangeLabel(startIso, endIso) {
+      if (!endIso || endIso === startIso) return formatDateLabel(startIso);
+      const start = new Date(startIso + 'T12:00:00');
+      const end = new Date(endIso + 'T12:00:00');
+      if (start.getFullYear() === end.getFullYear() && start.getMonth() === end.getMonth()) {
+        const m = start.toLocaleDateString('pl-PL', { month: 'short' });
+        return `${start.getDate()}–${end.getDate()} ${m} ${start.getFullYear()}`;
+      }
+      const s = start.toLocaleDateString('pl-PL', { day: 'numeric', month: 'short' });
+      const e = end.toLocaleDateString('pl-PL', { day: 'numeric', month: 'short', year: 'numeric' });
+      return `${s} – ${e}`;
+    }
+
+    function addPlannedRoute(e) {
+      e.preventDefault();
+      const name = document.getElementById('plan-name').value.trim();
+      const sport = document.getElementById('plan-sport').value;
+      const dist = parseFloat(document.getElementById('plan-distance').value).toFixed(1).replace('.', ',');
+      const startVal = document.getElementById('plan-start-date').value;
+      const endVal = document.getElementById('plan-end-date').value;
+      const fileInput = document.getElementById('plan-file');
+      const fileName = fileInput.files && fileInput.files[0] ? fileInput.files[0].name : '';
+      if (!name) return;
+
+      const isScheduled = Boolean(startVal);
+      const targetGrid = document.getElementById(isScheduled ? 'scheduled-grid' : 'wishlist-grid');
+      const badgeClass = isScheduled
+        ? 'bg-light-secondary-container text-light-on-secondary-container font-mono text-mono-sm tabular-nums'
+        : 'bg-light-surface-container text-light-on-surface-variant font-label text-label-sm';
+      const badgeText = isScheduled ? formatDateRangeLabel(startVal, endVal) : 'Bez daty';
+
+      const fileHtml = fileName
+        ? `<span class="inline-flex items-center gap-1 font-mono text-mono-sm text-light-on-surface-variant truncate"><span class="material-symbols-outlined text-[14px] text-light-primary" aria-hidden="true">attach_file</span><span>${fileName}</span></span>`
+        : `<label class="inline-flex items-center gap-1 font-label text-label-sm text-light-on-surface-variant hover:text-light-primary cursor-pointer"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">upload_file</span><span class="card-file-text">Załącz GPX/FIT</span><input type="file" accept=".gpx,.fit" onchange="attachCardFile(this)" class="sr-only"></label>`;
+
+      const card = document.createElement('article');
+      card.setAttribute('data-component-id', 'card-action');
+      card.setAttribute('data-component-type', 'card');
+      card.setAttribute('data-component-variant', 'action');
+      card.setAttribute('data-schedule', isScheduled ? 'scheduled' : 'wishlist');
+      card.className = 'plan-card h-full bg-light-surface-container-lowest border border-light-primary rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md';
+      card.innerHTML = `
+        <header class="flex flex-wrap items-start justify-between gap-gutter-sm">
+          <div class="min-w-0">
+            <h3 class="font-title text-title-lg text-light-on-surface">${name}</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant">${sport}</p>
+          </div>
+          <span class="px-gutter-sm py-0.5 rounded-sm ${badgeClass} shrink-0">${badgeText}</span>
+        </header>
+        <div class="flex items-baseline gap-gutter-md">
+          <p class="font-mono text-mono-lg ${isScheduled ? 'text-light-primary' : 'text-light-on-surface'} tabular-nums">${dist} km</p>
+          <p class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">Szkic trasy</p>
+        </div>
+        <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+          ${fileHtml}
+          <a href="../plan-detail/PlanDetail.html" class="font-label text-label-lg text-light-primary hover:underline shrink-0">Zobacz mapę</a>
+        </footer>
+      `;
+      targetGrid.prepend(card);
+      e.target.reset();
+      document.getElementById('plan-file-label').textContent = 'Załącz plik';
+    }
+
+    function assignQuickDate(btn) {
+      const card = btn.closest('.plan-card');
+      const badge = card.querySelector('header span');
+      badge.textContent = '11–12 wrz 2027';
+      badge.className = 'px-gutter-sm py-0.5 rounded-sm bg-light-secondary-container text-light-on-secondary-container font-mono text-mono-sm tabular-nums shrink-0';
+      card.setAttribute('data-schedule', 'scheduled');
+      document.getElementById('scheduled-grid').prepend(card);
+      btn.remove();
+    }
+
+    function filterPlans(mode, btn) {
+      document.querySelectorAll('.plan-chip').forEach((chip) => {
+        chip.setAttribute('aria-pressed', 'false');
+        chip.classList.remove('bg-light-primary', 'text-light-on-primary', 'border-light-primary');
+        chip.classList.add('bg-light-surface-container-lowest', 'text-light-on-surface', 'border-light-outline-variant');
+      });
+      btn.setAttribute('aria-pressed', 'true');
+      btn.classList.add('bg-light-primary', 'text-light-on-primary', 'border-light-primary');
+      btn.classList.remove('bg-light-surface-container-lowest', 'text-light-on-surface', 'border-light-outline-variant');
+
+      document.getElementById('scheduled-section').hidden = mode === 'wishlist';
+      document.getElementById('wishlist-section').hidden = mode === 'scheduled';
+    }
+  </script>
+
+
+</body></html>

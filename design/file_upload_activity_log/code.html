@@ -1,0 +1,630 @@
+<!DOCTYPE html><html lang="pl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wgrywanie plików i dziennik — Waymark</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#0EA5E9',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'warning': '#B86B11',
+        'on-warning': '#141414',
+        'light-primary': '#014AE5',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0039B5',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#006093',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#CCE5FF',
+        'light-on-secondary-container': '#003351',
+        'light-tertiary': '#0F766E',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#CCFBF1',
+        'light-on-tertiary-container': '#134E4A',
+        'light-error': '#B41340',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDADC',
+        'light-on-error-container': '#67001F',
+        'light-background': '#F7FAFF',
+        'light-on-background': '#0F172A',
+        'light-surface': '#F7FAFF',
+        'light-surface-dim': '#DCE6F7',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EFF4FF',
+        'light-surface-container': '#E6EEFF',
+        'light-surface-container-high': '#DCE6FA',
+        'light-surface-container-highest': '#D1DDF5',
+        'light-on-surface': '#0F172A',
+        'light-surface-variant': '#DCE8FF',
+        'light-on-surface-variant': '#334155',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#CBD5E1',
+        'light-inverse-surface': '#0F172A',
+        'light-inverse-on-surface': '#F1F5F9',
+        'light-inverse-primary': '#91A7FF',
+        'dark-primary': '#95AAFF',
+        'dark-on-primary': '#00247D',
+        'dark-primary-container': '#0C4DE8',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#51B0F6',
+        'dark-on-secondary': '#002D47',
+        'dark-secondary-container': '#006398',
+        'dark-on-secondary-container': '#F4F8FF',
+        'dark-tertiary': '#5EEAD4',
+        'dark-on-tertiary': '#042F2E',
+        'dark-tertiary-container': '#115E59',
+        'dark-on-tertiary-container': '#CCFBF1',
+        'dark-error': '#FF6E84',
+        'dark-on-error': '#490013',
+        'dark-error-container': '#A70138',
+        'dark-on-error-container': '#FFB2B9',
+        'dark-background': '#0B1120',
+        'dark-on-background': '#E2E8F0',
+        'dark-surface': '#0B1120',
+        'dark-surface-dim': '#0B1120',
+        'dark-surface-bright': '#1E293B',
+        'dark-surface-container-lowest': '#070B14',
+        'dark-surface-container-low': '#111827',
+        'dark-surface-container': '#1E293B',
+        'dark-surface-container-high': '#273549',
+        'dark-surface-container-highest': '#334155',
+        'dark-on-surface': '#E2E8F0',
+        'dark-surface-variant': '#1E293B',
+        'dark-on-surface-variant': '#CBD5E1',
+        'dark-outline': '#94A3B8',
+        'dark-outline-variant': '#334155',
+        'dark-inverse-surface': '#F8FAFC',
+        'dark-inverse-on-surface': '#1E293B',
+        'dark-inverse-primary': '#014AE5',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Bitter"', 'sans-serif'],
+        'headline': ['"Bitter"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-row w-full" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Persistent Left Navigation Rail (220px) -->
+    <aside class="w-[220px] shrink-0 min-h-[1024px] bg-light-surface-container-lowest border-r border-light-outline-variant flex flex-col justify-between p-gutter-md" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-lg">
+        <!-- Brand Mark -->
+        <div class="flex items-center gap-gutter-sm px-gutter-sm pt-gutter-xs">
+          <div class="w-8 h-8 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">explore</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-lg text-light-on-surface leading-none">Waymark</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant">Osobisty Atlas</span>
+          </div>
+        </div>
+
+        <!-- Primary Action -->
+        <a href="ActivityLog.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">upload_file</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Wgraj GPX</span>
+        </a>
+
+        <!-- Navigation Links -->
+        <nav aria-label="Nawigacja główna" class="flex flex-col gap-gutter-xs">
+          <a href="../personal-bests/PersonalBests.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">emoji_events</span>
+            <span>Rekordy życiowe</span>
+          </a>
+          <a href="../adventure-map/AdventureMap.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">map</span>
+            <span>Mapa przygód</span>
+          </a>
+          <a href="ActivityLog.html" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded bg-light-surface-variant text-light-primary font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">route</span>
+            <span>Wgraj i dziennik</span>
+          </a>
+          <a href="../plans/Plans.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">event_note</span>
+            <span>Plany</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Solo Athlete Footer -->
+      <div class="pt-gutter-md border-t border-light-outline-variant flex items-center gap-gutter-sm px-gutter-xs">
+        <div class="w-8 h-8 rounded-full bg-light-surface-container text-light-primary border border-light-outline-variant flex items-center justify-center shrink-0">
+          <span class="font-label text-label-md">AM</span>
+        </div>
+        <div class="flex flex-col min-w-0">
+          <span class="font-label text-label-lg text-light-on-surface">Alex Mercer</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant">Dziennik solo · 2026</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 min-h-[1024px] p-gutter-xl flex flex-col gap-gutter-lg max-w-[1060px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <!-- Page Header -->
+      <header class="flex items-end justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 class="font-headline text-headline-lg text-light-on-surface">Pliki aktywności i dziennik</h1>
+          <p class="font-body text-body-md text-light-on-surface-variant">Upuść ślady GPX, TCX lub FIT z zegarka lub licznika, aby obliczyć międzyczasy, przewyższenia i rekordy.</p>
+        </div>
+        <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" onclick="exportCsv()" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change cursor-pointer shrink-0">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Eksportuj CSV</span>
+        </button>
+      </header>
+
+      <!-- GPX / TCX / FIT Upload Dropzone -->
+      <section id="dropzone" class="bg-light-surface-container-lowest border border-dashed border-light-outline rounded-md p-gutter-lg flex flex-wrap items-center justify-between gap-gutter-lg transition-colors duration-state-change">
+        <div class="flex items-center gap-gutter-md">
+          <div class="w-12 h-12 rounded-md bg-light-surface-variant text-light-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">cloud_upload</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 class="font-title text-title-md text-light-on-surface">Importuj pliki śladu GPS</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant">Obsługuje pliki <span class="font-mono text-mono-sm">.gpx</span>, <span class="font-mono text-mono-sm">.tcx</span> i <span class="font-mono text-mono-sm">.fit</span> — przetwarzane lokalnie w przeglądarce.</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-md shrink-0">
+          <!-- Discipline Selector (Bike / Foot) -->
+          <div class="flex items-center gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant">Dyscyplina:</span>
+            <div class="inline-flex items-center gap-gutter-xs bg-light-surface-container-low p-1 rounded border border-light-outline-variant" role="group" aria-label="Wybierz dyscyplinę dla wgrywanego śladu">
+              <button type="button" id="disc-bike" aria-pressed="true" onclick="setUploadDiscipline(&#39;bike&#39;)" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-1 rounded-sm bg-light-primary text-light-on-primary font-label text-label-md cursor-pointer transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">directions_bike</span>
+                <span>Rower</span>
+              </button>
+              <button type="button" id="disc-foot" aria-pressed="false" onclick="setUploadDiscipline(&#39;foot&#39;)" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-1 rounded-sm text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md cursor-pointer transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">hiking</span>
+                <span>Pieszo</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-gutter-sm">
+            <input id="file-input" type="file" accept=".gpx,.tcx,.fit" multiple class="hidden" onchange="handleFiles(this.files)">
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" onclick="simulateSampleUpload()" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change cursor-pointer">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Wgraj przykładowy GPX</span>
+            </button>
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="document.getElementById(&#39;file-input&#39;).click()" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change cursor-pointer">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Wybierz pliki</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Upload Feedback Banner (Hidden until upload) -->
+      <div id="upload-status" hidden class="bg-light-surface-variant border border-light-outline-variant rounded px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">check_circle</span>
+          <span id="upload-status-text" class="font-body text-body-md text-light-on-surface"></span>
+        </div>
+        <button type="button" onclick="this.parentElement.hidden = true" aria-label="Zamknij powiadomienie" class="text-light-on-surface-variant hover:text-light-on-surface cursor-pointer">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <!-- Filter Toolbar -->
+      <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex flex-wrap items-center gap-gutter-sm" role="group" aria-label="Filtruj dziennik według dyscypliny">
+          <button data-component-id="chip-filter-selected" data-component-type="chip" data-component-variant="filter" type="button" aria-pressed="true" onclick="filterLog(&#39;all&#39;, this)" class="log-chip inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded-full bg-light-primary text-light-on-primary border border-light-primary transition-colors duration-state-change cursor-pointer">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Wszystkie (47)</span>
+          </button>
+          <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" aria-pressed="false" onclick="filterLog(&#39;Cycling&#39;, this)" class="log-chip inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change cursor-pointer">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Rower</span>
+          </button>
+          <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" aria-pressed="false" onclick="filterLog(&#39;Bikepacking&#39;, this)" class="log-chip inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change cursor-pointer">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Bikepacking</span>
+          </button>
+          <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" aria-pressed="false" onclick="filterLog(&#39;Trail&#39;, this)" class="log-chip inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change cursor-pointer">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Pieszo</span>
+          </button>
+        </div>
+
+        <!-- Search Input -->
+        <div class="relative w-[260px]">
+          <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-gutter-sm top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+          <input id="log-search" type="search" placeholder="Szukaj tras lub plików..." oninput="searchLog(this.value)" class="w-full pl-gutter-xl pr-gutter-md py-1.5 rounded bg-light-surface-container-lowest border border-light-outline-variant font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-0">
+        </div>
+      </div>
+
+      <!-- Activity Log Table -->
+      <div data-component-id="table-interactive" data-component-type="table" data-component-variant="interactive" class="w-full overflow-x-auto bg-light-surface-container-lowest border border-light-outline-variant rounded-md">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="border-b border-light-outline-variant bg-light-surface-container-low">
+              <th scope="col" aria-sort="none" class="px-gutter-md py-gutter-sm text-light-on-surface-variant">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Przygoda</span>
+              </th>
+              <th scope="col" aria-sort="none" class="px-gutter-md py-gutter-sm text-light-on-surface-variant">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Dyscyplina</span>
+              </th>
+              <th scope="col" aria-sort="descending" class="px-gutter-md py-gutter-sm text-light-on-surface">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Data</span>
+              </th>
+              <th scope="col" aria-sort="none" class="px-gutter-md py-gutter-sm text-light-on-surface-variant text-right">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Dystans</span>
+              </th>
+              <th scope="col" aria-sort="none" class="px-gutter-md py-gutter-sm text-light-on-surface-variant text-right">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Przewyższenie</span>
+              </th>
+              <th scope="col" aria-sort="none" class="px-gutter-md py-gutter-sm text-light-on-surface-variant text-right">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Czas</span>
+              </th>
+              <th scope="col" aria-sort="none" class="px-gutter-md py-gutter-sm text-light-on-surface-variant">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Plik źródłowy</span>
+              </th>
+              <th scope="col" aria-sort="none" class="px-gutter-md py-gutter-sm text-light-on-surface-variant">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Media</span>
+              </th>
+            </tr>
+          </thead>
+          <tbody id="activity-tbody" class="divide-y divide-light-outline-variant">
+            <tr data-sport="Cycling" class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+              <td class="px-gutter-md py-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Cascade Locks Gravel Loop</span>
+                  <span class="px-gutter-sm py-0.5 rounded-sm bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">PR</span>
+                </div>
+              </td>
+              <td class="px-gutter-md py-gutter-sm">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Rower (gravel)</span>
+              </td>
+              <td class="px-gutter-md py-gutter-sm">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">14 paź 2026</span>
+              </td>
+              <td class="px-gutter-md py-gutter-sm text-right">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">114,2 km</span>
+              </td>
+              <td class="px-gutter-md py-gutter-sm text-right">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">+2 140 m</span>
+              </td>
+              <td class="px-gutter-md py-gutter-sm text-right">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">5h 18m</span>
+              </td>
+              <td class="px-gutter-md py-gutter-sm">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary">cascade_locks.gpx</span>
+              </td>
+              <td class="px-gutter-md py-gutter-sm">
+                <label class="inline-flex items-center gap-1 font-label text-label-sm text-light-primary hover:underline cursor-pointer">
+                  <span class="material-symbols-outlined text-[15px]" aria-hidden="true">add_photo_alternate</span>
+                  <span class="row-media-label">2 zdjęcia</span>
+                  <input type="file" accept="image/*,video/*" multiple onchange="attachRowMedia(this)" class="sr-only">
+                </label>
+              </td>
+            </tr>
+
+            <tr data-sport="Bikepacking" class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+              <td class="px-gutter-md py-gutter-sm">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Deschutes River Bikepack</span>
+              </td>
+              <td class="px-gutter-md py-gutter-sm">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Rower (bikepacking)</span>
+              </td>
+              <td class="px-gutter-md py-gutter-sm">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">03 paź 2026</span>
+              </td>
+              <td class="px-gutter-md py-gutter-sm text-right">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">142,0 km</span>
+              </td>
+              <td class="px-gutter-md py-gutter-sm text-right">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">+1 890 m</span>
+              </td>
+              <td class="px-gutter-md py-gutter-sm text-right">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">8h 42m</span>
+              </td>
+              <td class="px-gutter-md py-gutter-sm">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary">deschutes_2day.fit</span>
+              </td>
+              <td class="px-gutter-md py-gutter-sm">
+                <label class="inline-flex items-center gap-1 font-label text-label-sm text-light-primary hover:underline cursor-pointer">
+                  <span class="material-symbols-outlined text-[15px]" aria-hidden="true">add_photo_alternate</span>
+                  <span class="row-media-label">4 zdjęcia</span>
+                  <input type="file" accept="image/*,video/*" multiple onchange="attachRowMedia(this)" class="sr-only">
+                </label>
+              </td>
+            </tr>
+
+            <tr data-sport="Cycling" class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+              <td class="px-gutter-md py-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">McKenzie Pass Century</span>
+                  <span class="px-gutter-sm py-0.5 rounded-sm bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">PR</span>
+                </div>
+              </td>
+              <td class="px-gutter-md py-gutter-sm">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Rower (szosa)</span>
+              </td>
+              <td class="px-gutter-md py-gutter-sm">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">19 wrz 2026</span>
+              </td>
+              <td class="px-gutter-md py-gutter-sm text-right">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">168,4 km</span>
+              </td>
+              <td class="px-gutter-md py-gutter-sm text-right">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">+2 810 m</span>
+              </td>
+              <td class="px-gutter-md py-gutter-sm text-right">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">6h 54m</span>
+              </td>
+              <td class="px-gutter-md py-gutter-sm">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary">mckenzie_pass.fit</span>
+              </td>
+              <td class="px-gutter-md py-gutter-sm">
+                <label class="inline-flex items-center gap-1 font-label text-label-sm text-light-on-surface-variant hover:text-light-primary cursor-pointer">
+                  <span class="material-symbols-outlined text-[15px]" aria-hidden="true">add_photo_alternate</span>
+                  <span class="row-media-label">Dodaj</span>
+                  <input type="file" accept="image/*,video/*" multiple onchange="attachRowMedia(this)" class="sr-only">
+                </label>
+              </td>
+            </tr>
+
+            <tr data-sport="Trail" class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+              <td class="px-gutter-md py-gutter-sm">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Timberline Trail Run</span>
+              </td>
+              <td class="px-gutter-md py-gutter-sm">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Pieszo (bieg górski)</span>
+              </td>
+              <td class="px-gutter-md py-gutter-sm">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">06 wrz 2026</span>
+              </td>
+              <td class="px-gutter-md py-gutter-sm text-right">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">34,6 km</span>
+              </td>
+              <td class="px-gutter-md py-gutter-sm text-right">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">+1 420 m</span>
+              </td>
+              <td class="px-gutter-md py-gutter-sm text-right">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">4h 05m</span>
+              </td>
+              <td class="px-gutter-md py-gutter-sm">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary">timberline_loop.gpx</span>
+              </td>
+              <td class="px-gutter-md py-gutter-sm">
+                <label class="inline-flex items-center gap-1 font-label text-label-sm text-light-primary hover:underline cursor-pointer">
+                  <span class="material-symbols-outlined text-[15px]" aria-hidden="true">add_photo_alternate</span>
+                  <span class="row-media-label">1 zdjęcie</span>
+                  <input type="file" accept="image/*,video/*" multiple onchange="attachRowMedia(this)" class="sr-only">
+                </label>
+              </td>
+            </tr>
+
+            <tr data-sport="Trail" class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+              <td class="px-gutter-md py-gutter-sm">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Eagle Creek Ridge Hike</span>
+              </td>
+              <td class="px-gutter-md py-gutter-sm">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Pieszo (trekking)</span>
+              </td>
+              <td class="px-gutter-md py-gutter-sm">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">24 sie 2026</span>
+              </td>
+              <td class="px-gutter-md py-gutter-sm text-right">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">22,8 km</span>
+              </td>
+              <td class="px-gutter-md py-gutter-sm text-right">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">+1 180 m</span>
+              </td>
+              <td class="px-gutter-md py-gutter-sm text-right">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">5h 12m</span>
+              </td>
+              <td class="px-gutter-md py-gutter-sm">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary">eagle_creek.tcx</span>
+              </td>
+              <td class="px-gutter-md py-gutter-sm">
+                <label class="inline-flex items-center gap-1 font-label text-label-sm text-light-on-surface-variant hover:text-light-primary cursor-pointer">
+                  <span class="material-symbols-outlined text-[15px]" aria-hidden="true">add_photo_alternate</span>
+                  <span class="row-media-label">Dodaj</span>
+                  <input type="file" accept="image/*,video/*" multiple onchange="attachRowMedia(this)" class="sr-only">
+                </label>
+              </td>
+            </tr>
+
+            <tr data-sport="Bikepacking" class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+              <td class="px-gutter-md py-gutter-sm">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Olympic Discovery Overnighter</span>
+              </td>
+              <td class="px-gutter-md py-gutter-sm">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Rower (bikepacking)</span>
+              </td>
+              <td class="px-gutter-md py-gutter-sm">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">09 sie 2026</span>
+              </td>
+              <td class="px-gutter-md py-gutter-sm text-right">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">126,5 km</span>
+              </td>
+              <td class="px-gutter-md py-gutter-sm text-right">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">+1 640 m</span>
+              </td>
+              <td class="px-gutter-md py-gutter-sm text-right">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">7h 30m</span>
+              </td>
+              <td class="px-gutter-md py-gutter-sm">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary">olympic_discovery.gpx</span>
+              </td>
+              <td class="px-gutter-md py-gutter-sm">
+                <label class="inline-flex items-center gap-1 font-label text-label-sm text-light-on-surface-variant hover:text-light-primary cursor-pointer">
+                  <span class="material-symbols-outlined text-[15px]" aria-hidden="true">add_photo_alternate</span>
+                  <span class="row-media-label">Dodaj</span>
+                  <input type="file" accept="image/*,video/*" multiple onchange="attachRowMedia(this)" class="sr-only">
+                </label>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    let uploadDiscipline = 'bike';
+
+    function setUploadDiscipline(disc) {
+      uploadDiscipline = disc;
+      const bikeBtn = document.getElementById('disc-bike');
+      const footBtn = document.getElementById('disc-foot');
+      const isBike = disc === 'bike';
+
+      bikeBtn.setAttribute('aria-pressed', String(isBike));
+      bikeBtn.classList.toggle('bg-light-primary', isBike);
+      bikeBtn.classList.toggle('text-light-on-primary', isBike);
+      bikeBtn.classList.toggle('text-light-on-surface-variant', !isBike);
+
+      footBtn.setAttribute('aria-pressed', String(!isBike));
+      footBtn.classList.toggle('bg-light-primary', !isBike);
+      footBtn.classList.toggle('text-light-on-primary', !isBike);
+      footBtn.classList.toggle('text-light-on-surface-variant', isBike);
+    }
+
+    function attachRowMedia(input) {
+      if (!input.files || input.files.length === 0) return;
+      const label = input.closest('label');
+      const textEl = label.querySelector('.row-media-label');
+      const existing = parseInt(textEl.textContent, 10) || 0;
+      const total = existing + input.files.length;
+      textEl.textContent = `${total} ${total === 1 ? 'plik' : total < 5 ? 'pliki' : 'plików'}`;
+      label.classList.remove('text-light-on-surface-variant');
+      label.classList.add('text-light-primary');
+    }
+
+    function handleFiles(files) {
+      if (!files || files.length === 0) return;
+      const tbody = document.getElementById('activity-tbody');
+      const isBike = uploadDiscipline === 'bike';
+      const sportAttr = isBike ? 'Cycling' : 'Trail';
+      const sportLabel = isBike ? 'Rower' : 'Pieszo';
+      const distText = isBike ? '64,8 km' : '18,4 km';
+      const elevText = isBike ? '+1 120 m' : '+740 m';
+      const timeText = isBike ? '3h 08m' : '2h 15m';
+
+      Array.from(files).forEach((file) => {
+        const cleanName = file.name.replace(/\.[^/.]+$/, '').replace(/[_-]+/g, ' ');
+        const tr = document.createElement('tr');
+        tr.setAttribute('data-sport', sportAttr);
+        tr.className = 'hover:bg-light-surface-container-low transition-colors duration-state-change bg-light-surface-variant/30';
+        tr.innerHTML = `
+          <td class="px-gutter-md py-gutter-sm"><span class="font-body text-body-md text-light-on-surface">${cleanName}</span></td>
+          <td class="px-gutter-md py-gutter-sm"><span class="font-body text-body-md text-light-on-surface-variant">${sportLabel}</span></td>
+          <td class="px-gutter-md py-gutter-sm"><span class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">28 gru 2026</span></td>
+          <td class="px-gutter-md py-gutter-sm text-right"><span class="font-mono text-mono-md text-light-on-surface tabular-nums">${distText}</span></td>
+          <td class="px-gutter-md py-gutter-sm text-right"><span class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">${elevText}</span></td>
+          <td class="px-gutter-md py-gutter-sm text-right"><span class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">${timeText}</span></td>
+          <td class="px-gutter-md py-gutter-sm"><span class="font-mono text-mono-sm text-light-primary">${file.name}</span></td>
+          <td class="px-gutter-md py-gutter-sm"><label class="inline-flex items-center gap-1 font-label text-label-sm text-light-on-surface-variant hover:text-light-primary cursor-pointer"><span class="material-symbols-outlined text-[15px]" aria-hidden="true">add_photo_alternate</span><span class="row-media-label">Dodaj</span><input type="file" accept="image/*,video/*" multiple onchange="attachRowMedia(this)" class="sr-only"></label></td>
+        `;
+        tbody.prepend(tr);
+      });
+      const status = document.getElementById('upload-status');
+      document.getElementById('upload-status-text').textContent = `Przetworzono ${files.length} plik(i) śladu (${sportLabel}) i dodano do dziennika.`;
+      status.hidden = false;
+    }
+
+    function simulateSampleUpload() {
+      const sampleName = uploadDiscipline === 'bike' ? 'hood_river_ridge.gpx' : 'beskid_mały_szlak.gpx';
+      handleFiles([{ name: sampleName }]);
+    }
+
+    function filterLog(sport, btn) {
+      document.querySelectorAll('.log-chip').forEach((chip) => {
+        chip.setAttribute('aria-pressed', 'false');
+        chip.classList.remove('bg-light-primary', 'text-light-on-primary', 'border-light-primary');
+        chip.classList.add('bg-light-surface-container-lowest', 'text-light-on-surface', 'border-light-outline-variant');
+      });
+      btn.setAttribute('aria-pressed', 'true');
+      btn.classList.add('bg-light-primary', 'text-light-on-primary', 'border-light-primary');
+      btn.classList.remove('bg-light-surface-container-lowest', 'text-light-on-surface', 'border-light-outline-variant');
+
+      document.querySelectorAll('#activity-tbody tr').forEach((row) => {
+        row.hidden = sport !== 'all' && row.getAttribute('data-sport') !== sport;
+      });
+    }
+
+    function searchLog(query) {
+      const q = query.trim().toLowerCase();
+      document.querySelectorAll('#activity-tbody tr').forEach((row) => {
+        row.hidden = q !== '' && !row.textContent.toLowerCase().includes(q);
+      });
+    }
+
+    function exportCsv() {
+      const status = document.getElementById('upload-status');
+      document.getElementById('upload-status-text').textContent = 'Przygotowano 47 zapisanych przygód do eksportu CSV.';
+      status.hidden = false;
+    }
+  </script>
+
+
+</body></html>

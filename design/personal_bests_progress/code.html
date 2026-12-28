@@ -1,0 +1,445 @@
+<!DOCTYPE html><html lang="pl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rekordy życiowe i postępy — Waymark</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#0EA5E9',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'warning': '#B86B11',
+        'on-warning': '#141414',
+        'light-primary': '#014AE5',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0039B5',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#006093',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#CCE5FF',
+        'light-on-secondary-container': '#003351',
+        'light-tertiary': '#0F766E',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#CCFBF1',
+        'light-on-tertiary-container': '#134E4A',
+        'light-error': '#B41340',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDADC',
+        'light-on-error-container': '#67001F',
+        'light-background': '#F7FAFF',
+        'light-on-background': '#0F172A',
+        'light-surface': '#F7FAFF',
+        'light-surface-dim': '#DCE6F7',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EFF4FF',
+        'light-surface-container': '#E6EEFF',
+        'light-surface-container-high': '#DCE6FA',
+        'light-surface-container-highest': '#D1DDF5',
+        'light-on-surface': '#0F172A',
+        'light-surface-variant': '#DCE8FF',
+        'light-on-surface-variant': '#334155',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#CBD5E1',
+        'light-inverse-surface': '#0F172A',
+        'light-inverse-on-surface': '#F1F5F9',
+        'light-inverse-primary': '#91A7FF',
+        'dark-primary': '#95AAFF',
+        'dark-on-primary': '#00247D',
+        'dark-primary-container': '#0C4DE8',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#51B0F6',
+        'dark-on-secondary': '#002D47',
+        'dark-secondary-container': '#006398',
+        'dark-on-secondary-container': '#F4F8FF',
+        'dark-tertiary': '#5EEAD4',
+        'dark-on-tertiary': '#042F2E',
+        'dark-tertiary-container': '#115E59',
+        'dark-on-tertiary-container': '#CCFBF1',
+        'dark-error': '#FF6E84',
+        'dark-on-error': '#490013',
+        'dark-error-container': '#A70138',
+        'dark-on-error-container': '#FFB2B9',
+        'dark-background': '#0B1120',
+        'dark-on-background': '#E2E8F0',
+        'dark-surface': '#0B1120',
+        'dark-surface-dim': '#0B1120',
+        'dark-surface-bright': '#1E293B',
+        'dark-surface-container-lowest': '#070B14',
+        'dark-surface-container-low': '#111827',
+        'dark-surface-container': '#1E293B',
+        'dark-surface-container-high': '#273549',
+        'dark-surface-container-highest': '#334155',
+        'dark-on-surface': '#E2E8F0',
+        'dark-surface-variant': '#1E293B',
+        'dark-on-surface-variant': '#CBD5E1',
+        'dark-outline': '#94A3B8',
+        'dark-outline-variant': '#334155',
+        'dark-inverse-surface': '#F8FAFC',
+        'dark-inverse-on-surface': '#1E293B',
+        'dark-inverse-primary': '#014AE5',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Bitter"', 'sans-serif'],
+        'headline': ['"Bitter"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-row w-full" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Persistent Left Navigation Rail (220px) -->
+    <aside class="w-[220px] shrink-0 min-h-[1024px] bg-light-surface-container-lowest border-r border-light-outline-variant flex flex-col justify-between p-gutter-md" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-lg">
+        <!-- Brand Mark -->
+        <div class="flex items-center gap-gutter-sm px-gutter-sm pt-gutter-xs">
+          <div class="w-8 h-8 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">explore</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-lg text-light-on-surface leading-none">Waymark</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant">Osobisty Atlas</span>
+          </div>
+        </div>
+
+        <!-- Primary Action -->
+        <a href="../activity-log/ActivityLog.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">upload_file</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Wgraj GPX</span>
+        </a>
+
+        <!-- Navigation Links -->
+        <nav aria-label="Nawigacja główna" class="flex flex-col gap-gutter-xs">
+          <a href="PersonalBests.html" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded bg-light-surface-variant text-light-primary font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">emoji_events</span>
+            <span>Rekordy życiowe</span>
+          </a>
+          <a href="../adventure-map/AdventureMap.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">map</span>
+            <span>Mapa przygód</span>
+          </a>
+          <a href="../activity-log/ActivityLog.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">route</span>
+            <span>Wgraj i dziennik</span>
+          </a>
+          <a href="../plans/Plans.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">event_note</span>
+            <span>Plany</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Solo Athlete Footer -->
+      <div class="pt-gutter-md border-t border-light-outline-variant flex items-center gap-gutter-sm px-gutter-xs">
+        <div class="w-8 h-8 rounded-full bg-light-surface-container text-light-primary border border-light-outline-variant flex items-center justify-center shrink-0">
+          <span class="font-label text-label-md">AM</span>
+        </div>
+        <div class="flex flex-col min-w-0">
+          <span class="font-label text-label-lg text-light-on-surface">Alex Mercer</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant">Dziennik solo · 2026</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 min-h-[1024px] p-gutter-xl flex flex-col gap-gutter-xl max-w-[1060px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <!-- Header & Sport Filter -->
+      <header class="flex items-end justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 class="font-headline text-headline-lg text-light-on-surface">Rekordy życiowe i postępy</h1>
+          <p class="font-body text-body-md text-light-on-surface-variant">Najlepsze wyniki wszech czasów oraz miesięczny wolumen treningowy na podstawie wgranych śladów GPS.</p>
+        </div>
+        <div class="flex items-center gap-gutter-sm shrink-0" role="group" aria-label="Filtruj rekordy według dyscypliny">
+          <button data-component-id="chip-filter-selected" data-component-type="chip" data-component-variant="filter" type="button" aria-pressed="true" onclick="filterRecords(&#39;all&#39;, this)" class="record-chip inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded-full bg-light-primary text-light-on-primary border border-light-primary transition-colors duration-state-change cursor-pointer">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Wszystkie</span>
+          </button>
+          <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" aria-pressed="false" onclick="filterRecords(&#39;cycling&#39;, this)" class="record-chip inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change cursor-pointer">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Rower</span>
+          </button>
+          <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" aria-pressed="false" onclick="filterRecords(&#39;trail&#39;, this)" class="record-chip inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change cursor-pointer">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Pieszo</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- All-Time Personal Records Grid -->
+      <section class="flex flex-col gap-gutter-md">
+        <h2 class="font-headline text-headline-md text-light-on-surface">Rekordy wszech czasów</h2>
+        <div class="grid grid-cols-3 gap-gutter-md items-stretch">
+          <!-- PR 1 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-category="cycling" class="record-card h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <div>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Najdłuższa jazda</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">McKenzie Pass Century</p>
+              </div>
+              <span class="px-gutter-sm py-0.5 rounded-sm bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">PR</span>
+            </header>
+            <div>
+              <p data-design-text-token="mono-lg" class="font-mono text-mono-lg text-light-secondary tabular-nums">168,4 km</p>
+              <p class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">19 wrz 2026 · 6h 54m</p>
+            </div>
+            <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between">
+              <span class="font-label text-label-sm text-light-on-surface-variant">Rower szosowy</span>
+              <a href="../adventure-map/AdventureMap.html" class="font-label text-label-lg text-light-primary hover:underline">Zobacz trasę</a>
+            </footer>
+          </article>
+
+          <!-- PR 2 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-category="cycling" class="record-card h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <div>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Największy podjazd</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Larch Mountain Summit</p>
+              </div>
+              <span class="px-gutter-sm py-0.5 rounded-sm bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">PR</span>
+            </header>
+            <div>
+              <p data-design-text-token="mono-lg" class="font-mono text-mono-lg text-light-secondary tabular-nums">+1 210 m</p>
+              <p class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">11 lip 2026 · śr. 6,4%</p>
+            </div>
+            <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between">
+              <span class="font-label text-label-sm text-light-on-surface-variant">Rower szosowy</span>
+              <a href="../adventure-map/AdventureMap.html" class="font-label text-label-lg text-light-primary hover:underline">Zobacz trasę</a>
+            </footer>
+          </article>
+
+          <!-- PR 3 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-category="cycling" class="record-card h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <div>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Najszybsze 40 km gravel</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Cascade Locks Gravel Loop</p>
+              </div>
+              <span class="px-gutter-sm py-0.5 rounded-sm bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">PR</span>
+            </header>
+            <div>
+              <p data-design-text-token="mono-lg" class="font-mono text-mono-lg text-light-secondary tabular-nums">1h 18m 42s</p>
+              <p class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">14 paź 2026 · 30,5 km/h</p>
+            </div>
+            <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between">
+              <span class="font-label text-label-sm text-light-on-surface-variant">Rower gravel</span>
+              <a href="../adventure-map/AdventureMap.html" class="font-label text-label-lg text-light-primary hover:underline">Zobacz trasę</a>
+            </footer>
+          </article>
+
+          <!-- PR 4 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-category="cycling" class="record-card h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <div>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Najdłuższy bikepacking</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Deschutes River 2-Day</p>
+              </div>
+            </header>
+            <div>
+              <p data-design-text-token="mono-lg" class="font-mono text-mono-lg text-light-on-surface tabular-nums">142,0 km</p>
+              <p class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">03 paź 2026 · 8h 42m</p>
+            </div>
+            <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between">
+              <span class="font-label text-label-sm text-light-on-surface-variant">Bikepacking</span>
+              <a href="../adventure-map/AdventureMap.html" class="font-label text-label-lg text-light-primary hover:underline">Zobacz trasę</a>
+            </footer>
+          </article>
+
+          <!-- PR 5 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-category="trail" class="record-card h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <div>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Najwyższy punkt</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Timberline Trail Run</p>
+              </div>
+            </header>
+            <div>
+              <p data-design-text-token="mono-lg" class="font-mono text-mono-lg text-light-on-surface tabular-nums">2 240 m</p>
+              <p class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">06 wrz 2026 · Mt. Hood</p>
+            </div>
+            <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between">
+              <span class="font-label text-label-sm text-light-on-surface-variant">Bieg górski</span>
+              <a href="../adventure-map/AdventureMap.html" class="font-label text-label-lg text-light-primary hover:underline">Zobacz trasę</a>
+            </footer>
+          </article>
+
+          <!-- PR 6 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-category="trail" class="record-card h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <div>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Najlepsze 10 km w terenie</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Forest Park Wildwood</p>
+              </div>
+            </header>
+            <div>
+              <p data-design-text-token="mono-lg" class="font-mono text-mono-lg text-light-on-surface tabular-nums">47m 15s</p>
+              <p class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">22 cze 2026 · 4:43 /km</p>
+            </div>
+            <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between">
+              <span class="font-label text-label-sm text-light-on-surface-variant">Bieg górski</span>
+              <a href="../adventure-map/AdventureMap.html" class="font-label text-label-lg text-light-primary hover:underline">Zobacz trasę</a>
+            </footer>
+          </article>
+        </div>
+      </section>
+
+      <!-- Monthly Volume -->
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-md">
+          <div>
+            <h2 class="font-headline text-headline-md text-light-on-surface">Wolumen miesięczny 2026</h2>
+            <p id="chart-subtitle" class="font-body text-body-md text-light-on-surface-variant">Łączny dystans (km) w poszczególnych miesiącach</p>
+          </div>
+          <div class="flex items-center gap-gutter-xs bg-light-surface-container-low p-1 rounded border border-light-outline-variant">
+            <button type="button" id="btn-dist" onclick="setChartMode(&#39;distance&#39;)" class="px-gutter-sm py-1 rounded-sm bg-light-primary text-light-on-primary font-label text-label-md cursor-pointer">Dystans</button>
+            <button type="button" id="btn-elev" onclick="setChartMode(&#39;elevation&#39;)" class="px-gutter-sm py-1 rounded-sm text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md cursor-pointer">Przewyższenie</button>
+          </div>
+        </div>
+
+        <div id="monthly-bars" class="grid grid-cols-10 gap-gutter-sm items-end h-44 pt-gutter-md border-b border-light-outline-variant pb-gutter-sm">
+          <!-- Bars rendered by script -->
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const MONTHLY_DATA = [
+      { m: 'Sty', dist: 190, elev: 2800 },
+      { m: 'Lut', dist: 220, elev: 3200 },
+      { m: 'Mar', dist: 295, elev: 4400 },
+      { m: 'Kwi', dist: 340, elev: 5200 },
+      { m: 'Maj', dist: 390, elev: 6100 },
+      { m: 'Cze', dist: 460, elev: 7900 },
+      { m: 'Lip', dist: 420, elev: 7200 },
+      { m: 'Sie', dist: 485, elev: 8100 },
+      { m: 'Wrz', dist: 412, elev: 7420 },
+      { m: 'Paź', dist: 270, elev: 6100 }
+    ];
+
+    let chartMode = 'distance';
+
+    function renderBars() {
+      const container = document.getElementById('monthly-bars');
+      const maxVal = chartMode === 'distance' ? 500 : 8500;
+      container.innerHTML = MONTHLY_DATA.map((d) => {
+        const val = chartMode === 'distance' ? d.dist : d.elev;
+        const pct = Math.max(10, Math.round((val / maxVal) * 100));
+        const label = chartMode === 'distance' ? `${val}` : `${(val / 1000).toFixed(1).replace('.', ',')}k`;
+        const barColor = d.m === 'Sie' ? 'bg-accent' : 'bg-light-primary';
+        return `
+          <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+            <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">${label}</span>
+            <div class="w-full ${barColor} rounded-sm transition-colors duration-state-change" style="height: ${pct}%;"></div>
+            <span class="font-label text-label-sm text-light-on-surface-variant">${d.m}</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function setChartMode(mode) {
+      chartMode = mode;
+      const distBtn = document.getElementById('btn-dist');
+      const elevBtn = document.getElementById('btn-elev');
+      const isDist = mode === 'distance';
+      document.getElementById('chart-subtitle').textContent = isDist
+        ? 'Łączny dystans (km) w poszczególnych miesiącach'
+        : 'Łączne przewyższenie (m) w poszczególnych miesiącach';
+
+      distBtn.classList.toggle('bg-light-primary', isDist);
+      distBtn.classList.toggle('text-light-on-primary', isDist);
+      distBtn.classList.toggle('text-light-on-surface-variant', !isDist);
+
+      elevBtn.classList.toggle('bg-light-primary', !isDist);
+      elevBtn.classList.toggle('text-light-on-primary', !isDist);
+      elevBtn.classList.toggle('text-light-on-surface-variant', isDist);
+
+      renderBars();
+    }
+
+    function filterRecords(cat, btn) {
+      document.querySelectorAll('.record-chip').forEach((chip) => {
+        chip.setAttribute('aria-pressed', 'false');
+        chip.classList.remove('bg-light-primary', 'text-light-on-primary', 'border-light-primary');
+        chip.classList.add('bg-light-surface-container-lowest', 'text-light-on-surface', 'border-light-outline-variant');
+      });
+      btn.setAttribute('aria-pressed', 'true');
+      btn.classList.add('bg-light-primary', 'text-light-on-primary', 'border-light-primary');
+      btn.classList.remove('bg-light-surface-container-lowest', 'text-light-on-surface', 'border-light-outline-variant');
+
+      document.querySelectorAll('.record-card').forEach((card) => {
+        card.hidden = cat !== 'all' && card.getAttribute('data-category') !== cat;
+      });
+    }
+
+    renderBars();
+  </script>
+
+
+</body></html>

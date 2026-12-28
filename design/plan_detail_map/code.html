@@ -1,0 +1,376 @@
+<!DOCTYPE html><html lang="pl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Oregon Outback Bikepack — Waymark</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#0EA5E9',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'warning': '#B86B11',
+        'on-warning': '#141414',
+        'light-primary': '#014AE5',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0039B5',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#006093',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#CCE5FF',
+        'light-on-secondary-container': '#003351',
+        'light-tertiary': '#0F766E',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#CCFBF1',
+        'light-on-tertiary-container': '#134E4A',
+        'light-error': '#B41340',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDADC',
+        'light-on-error-container': '#67001F',
+        'light-background': '#F7FAFF',
+        'light-on-background': '#0F172A',
+        'light-surface': '#F7FAFF',
+        'light-surface-dim': '#DCE6F7',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EFF4FF',
+        'light-surface-container': '#E6EEFF',
+        'light-surface-container-high': '#DCE6FA',
+        'light-surface-container-highest': '#D1DDF5',
+        'light-on-surface': '#0F172A',
+        'light-surface-variant': '#DCE8FF',
+        'light-on-surface-variant': '#334155',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#CBD5E1',
+        'light-inverse-surface': '#0F172A',
+        'light-inverse-on-surface': '#F1F5F9',
+        'light-inverse-primary': '#91A7FF',
+        'dark-primary': '#95AAFF',
+        'dark-on-primary': '#00247D',
+        'dark-primary-container': '#0C4DE8',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#51B0F6',
+        'dark-on-secondary': '#002D47',
+        'dark-secondary-container': '#006398',
+        'dark-on-secondary-container': '#F4F8FF',
+        'dark-tertiary': '#5EEAD4',
+        'dark-on-tertiary': '#042F2E',
+        'dark-tertiary-container': '#115E59',
+        'dark-on-tertiary-container': '#CCFBF1',
+        'dark-error': '#FF6E84',
+        'dark-on-error': '#490013',
+        'dark-error-container': '#A70138',
+        'dark-on-error-container': '#FFB2B9',
+        'dark-background': '#0B1120',
+        'dark-on-background': '#E2E8F0',
+        'dark-surface': '#0B1120',
+        'dark-surface-dim': '#0B1120',
+        'dark-surface-bright': '#1E293B',
+        'dark-surface-container-lowest': '#070B14',
+        'dark-surface-container-low': '#111827',
+        'dark-surface-container': '#1E293B',
+        'dark-surface-container-high': '#273549',
+        'dark-surface-container-highest': '#334155',
+        'dark-on-surface': '#E2E8F0',
+        'dark-surface-variant': '#1E293B',
+        'dark-on-surface-variant': '#CBD5E1',
+        'dark-outline': '#94A3B8',
+        'dark-outline-variant': '#334155',
+        'dark-inverse-surface': '#F8FAFC',
+        'dark-inverse-on-surface': '#1E293B',
+        'dark-inverse-primary': '#014AE5',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Bitter"', 'sans-serif'],
+        'headline': ['"Bitter"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-row w-full" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Persistent Left Navigation Rail (220px) -->
+    <aside class="w-[220px] shrink-0 min-h-[1024px] bg-light-surface-container-lowest border-r border-light-outline-variant flex flex-col justify-between p-gutter-md" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-lg">
+        <!-- Brand Mark -->
+        <div class="flex items-center gap-gutter-sm px-gutter-sm pt-gutter-xs">
+          <div class="w-8 h-8 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">explore</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-lg text-light-on-surface leading-none">Waymark</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant">Osobisty Atlas</span>
+          </div>
+        </div>
+
+        <!-- Primary Action -->
+        <a href="../activity-log/ActivityLog.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">upload_file</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Wgraj GPX</span>
+        </a>
+
+        <!-- Navigation Links -->
+        <nav aria-label="Nawigacja główna" class="flex flex-col gap-gutter-xs">
+          <a href="../personal-bests/PersonalBests.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">emoji_events</span>
+            <span>Rekordy życiowe</span>
+          </a>
+          <a href="../adventure-map/AdventureMap.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">map</span>
+            <span>Mapa przygód</span>
+          </a>
+          <a href="../activity-log/ActivityLog.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">route</span>
+            <span>Wgraj i dziennik</span>
+          </a>
+          <a href="../plans/Plans.html" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded bg-light-surface-variant text-light-primary font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">event_note</span>
+            <span>Plany</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Solo Athlete Footer -->
+      <div class="pt-gutter-md border-t border-light-outline-variant flex items-center gap-gutter-sm px-gutter-xs">
+        <div class="w-8 h-8 rounded-full bg-light-surface-container text-light-primary border border-light-outline-variant flex items-center justify-center shrink-0">
+          <span class="font-label text-label-md">AM</span>
+        </div>
+        <div class="flex flex-col min-w-0">
+          <span class="font-label text-label-lg text-light-on-surface">Alex Mercer</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant">Dziennik solo · 2026</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 min-h-[1024px] p-gutter-xl flex flex-col gap-gutter-lg max-w-[1060px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <!-- Contextual Detail Header -->
+      <header class="flex flex-col gap-gutter-sm">
+        <a href="../plans/Plans.html" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-on-surface-variant hover:text-light-primary w-fit transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
+          <span>Wróć do planów</span>
+        </a>
+
+        <div class="flex flex-wrap items-end justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center gap-gutter-sm">
+              <h1 class="font-headline text-headline-lg text-light-on-surface">Oregon Outback Bikepack</h1>
+              <span id="plan-date-badge" class="px-gutter-sm py-0.5 rounded-sm bg-light-secondary-container text-light-on-secondary-container font-mono text-mono-sm tabular-nums">24–27 cze 2027</span>
+            </div>
+            <p class="font-body text-body-md text-light-on-surface-variant">Bikepacking · 4-dniowy pustynny trawers szutrowy z północy na południe przez środkowy Oregon</p>
+          </div>
+
+          <div class="flex items-center gap-gutter-sm shrink-0">
+            <label for="detail-route-file" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:border-light-primary font-label text-label-lg cursor-pointer transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">attach_file</span>
+              <span data-design-text-token="label-lg">Podmień GPX / FIT</span>
+              <input id="detail-route-file" type="file" accept=".gpx,.fit" onchange="replaceRouteFile(this)" class="sr-only">
+            </label>
+            <a href="../activity-log/ActivityLog.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Zapisz jako ukończone</span>
+            </a>
+          </div>
+        </div>
+      </header>
+
+      <!-- 3-Metric Plan Summary Strip -->
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md px-gutter-lg py-gutter-md grid grid-cols-3 gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-light-on-surface-variant">Szac. dystans</span>
+          <span class="font-mono text-mono-lg text-light-primary tabular-nums">360,0 km</span>
+        </div>
+        <div class="flex flex-col gap-gutter-xs border-l border-light-outline-variant pl-gutter-md">
+          <span class="font-label text-label-sm text-light-on-surface-variant">Przewyższenie</span>
+          <span class="font-mono text-mono-lg text-light-on-surface tabular-nums">+4 100 m</span>
+        </div>
+        <div class="flex flex-col gap-gutter-xs border-l border-light-outline-variant pl-gutter-md">
+          <span class="font-label text-label-sm text-light-on-surface-variant">Termin</span>
+          <span id="summary-schedule" class="font-mono text-mono-md text-light-on-surface tabular-nums">24–27 cze 2027</span>
+        </div>
+      </section>
+
+      <!-- Map View + Elevation Profile -->
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col">
+        <!-- Map Canvas -->
+        <div class="relative w-full bg-light-surface border-b border-light-outline-variant">
+          <svg viewBox="0 0 1000 420" class="w-full h-auto block select-none" aria-label="Mapa trasy Oregon Outback Bikepack">
+            <defs>
+              <pattern id="plan-grid" width="80" height="80" patternUnits="userSpaceOnUse">
+                <path d="M 80 0 L 0 0 0 80" fill="none" stroke="#DCE8FF" stroke-width="0.75"></path>
+              </pattern>
+            </defs>
+
+            <!-- Paper & Grid -->
+            <rect width="1000" height="420" fill="#F7FAFF"></rect>
+            <rect width="1000" height="420" fill="url(#plan-grid)"></rect>
+
+            <!-- Topographic Contour Lines -->
+            <g fill="none" stroke="#DCE8FF" stroke-width="1.2">
+              <path d="M -20 90 C 160 60, 290 130, 460 105 C 630 80, 770 40, 1020 85"></path>
+              <path d="M -20 155 C 180 125, 310 195, 480 170 C 650 145, 790 105, 1020 145"></path>
+              <path d="M -20 235 C 150 215, 300 280, 490 250 C 670 220, 810 195, 1020 235"></path>
+              <path d="M 40 330 C 220 295, 390 360, 560 325 C 730 290, 860 345, 1020 315"></path>
+              <ellipse cx="420" cy="215" rx="90" ry="44"></ellipse>
+              <ellipse cx="420" cy="215" rx="52" ry="24"></ellipse>
+              <ellipse cx="760" cy="175" rx="70" ry="36"></ellipse>
+            </g>
+
+            <!-- Deschutes River Feature -->
+            <path d="M 70 390 C 240 355, 410 340, 580 290 C 740 245, 860 165, 960 60" fill="none" stroke="#BAE6FD" stroke-width="5" stroke-linecap="round" opacity="0.85"></path>
+
+            <!-- Planned Route Track -->
+            <path d="M 110 345 C 195 315, 260 280, 325 255 C 390 230, 445 190, 520 195 C 595 200, 645 245, 725 205 C 805 165, 855 110, 905 70" fill="none" stroke="#014AE5" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path>
+
+            <!-- Clickable Stage Waypoints -->
+            <g class="cursor-pointer" onclick="selectWaypoint(&#39;Start: Klamath Falls&#39;, &#39;0,0 km · Wys. 1 248 m · Start 1. dnia&#39;)">
+              <circle cx="110" cy="345" r="7" fill="#0F172A" stroke="#FFFFFF" stroke-width="2.5"></circle>
+              <text x="110" y="372" text-anchor="middle" fill="#0F172A" font-family="Commissioner, sans-serif" font-size="11" font-weight="600">Klamath Falls</text>
+            </g>
+
+            <g class="cursor-pointer" onclick="selectWaypoint(&#39;Biwak Silver Lake&#39;, &#39;118,4 km · Wys. 1 324 m · Nocleg 1 i woda&#39;)">
+              <circle cx="325" cy="255" r="6" fill="#014AE5" stroke="#FFFFFF" stroke-width="2"></circle>
+              <text x="325" y="280" text-anchor="middle" fill="#334155" font-family="Commissioner, sans-serif" font-size="11" font-weight="500">Silver Lake</text>
+            </g>
+
+            <g class="cursor-pointer" onclick="selectWaypoint(&#39;Przełęcz Fort Rock&#39;, &#39;184,0 km · Wys. 1 680 m · Najwyższy punkt i zapasy&#39;)">
+              <circle cx="520" cy="195" r="6" fill="#014AE5" stroke="#FFFFFF" stroke-width="2"></circle>
+              <text x="520" y="176" text-anchor="middle" fill="#334155" font-family="Commissioner, sans-serif" font-size="11" font-weight="500">Fort Rock Pass</text>
+            </g>
+
+            <g class="cursor-pointer" onclick="selectWaypoint(&#39;Punkt wody Shaniko&#39;, &#39;278,5 km · Wys. 1 019 m · Nocleg 3&#39;)">
+              <circle cx="725" cy="205" r="6" fill="#014AE5" stroke="#FFFFFF" stroke-width="2"></circle>
+              <text x="725" y="230" text-anchor="middle" fill="#334155" font-family="Commissioner, sans-serif" font-size="11" font-weight="500">Shaniko</text>
+            </g>
+
+            <g class="cursor-pointer" onclick="selectWaypoint(&#39;Meta nad rzeką Deschutes&#39;, &#39;360,0 km · Wys. 56 m · Meta 4. dnia&#39;)">
+              <circle cx="905" cy="70" r="7" fill="#15803D" stroke="#FFFFFF" stroke-width="2.5"></circle>
+              <text x="905" y="50" text-anchor="middle" fill="#0F172A" font-family="Commissioner, sans-serif" font-size="11" font-weight="600">Meta Deschutes</text>
+            </g>
+
+            <!-- Map Coordinates -->
+            <text x="20" y="402" fill="#64748B" font-family="Source Code Pro, monospace" font-size="11">43.125° N, 120.942° W · KORYTARZ OREGON OUTBACK</text>
+          </svg>
+
+          <!-- Selected Waypoint Overlay Pill -->
+          <div class="absolute top-gutter-md left-gutter-md bg-light-surface-container-lowest border border-light-outline-variant rounded px-gutter-md py-gutter-xs flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[16px] text-light-primary" aria-hidden="true">pin_drop</span>
+            <span id="waypoint-title" class="font-label text-label-md text-light-on-surface">Przełęcz Fort Rock</span>
+            <span id="waypoint-meta" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">184,0 km · Wys. 1 680 m · Najwyższy punkt i zapasy</span>
+          </div>
+        </div>
+
+        <!-- Elevation Profile Strip -->
+        <div class="px-gutter-lg py-gutter-md flex flex-col gap-gutter-xs bg-light-surface-container-lowest">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-md text-light-on-surface">Profil wysokości</span>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">Min. 56 m · Maks. 1 680 m · Suma podejść +4 100 m</span>
+          </div>
+          <svg viewBox="0 0 960 96" class="w-full h-24 block" aria-label="Profil wysokości trasy">
+            <defs>
+              <linearGradient id="elev-fill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#014AE5" stop-opacity="0.22"></stop>
+                <stop offset="100%" stop-color="#014AE5" stop-opacity="0.02"></stop>
+              </linearGradient>
+            </defs>
+            <line x1="0" y1="24" x2="960" y2="24" stroke="#E6EEFF" stroke-width="1"></line>
+            <line x1="0" y1="54" x2="960" y2="54" stroke="#E6EEFF" stroke-width="1"></line>
+            <line x1="0" y1="84" x2="960" y2="84" stroke="#CBD5E1" stroke-width="1"></line>
+            <path d="M 0 58 L 80 50 L 170 42 L 260 46 L 340 34 L 440 16 L 530 28 L 620 40 L 710 52 L 820 66 L 960 82 L 960 84 L 0 84 Z" fill="url(#elev-fill)"></path>
+            <path d="M 0 58 L 80 50 L 170 42 L 260 46 L 340 34 L 440 16 L 530 28 L 620 40 L 710 52 L 820 66 L 960 82" fill="none" stroke="#014AE5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+          <div class="flex items-center justify-between font-mono text-mono-sm text-light-on-surface-variant tabular-nums">
+            <span>0 km</span>
+            <span>90 km</span>
+            <span>180 km</span>
+            <span>270 km</span>
+            <span>360 km</span>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    function selectWaypoint(title, meta) {
+      document.getElementById('waypoint-title').textContent = title;
+      document.getElementById('waypoint-meta').textContent = meta;
+    }
+
+    function replaceRouteFile(input) {
+      if (!input.files || !input.files[0]) return;
+      const labelSpan = input.previousElementSibling;
+      if (labelSpan) labelSpan.textContent = 'Zaktualizowano GPX / FIT';
+    }
+  </script>
+
+
+</body></html>

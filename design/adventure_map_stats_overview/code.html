@@ -1,0 +1,597 @@
+<!DOCTYPE html><html lang="pl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mapa przygód i statystyki — Waymark</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#0EA5E9',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'warning': '#B86B11',
+        'on-warning': '#141414',
+        'light-primary': '#014AE5',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0039B5',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#006093',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#CCE5FF',
+        'light-on-secondary-container': '#003351',
+        'light-tertiary': '#0F766E',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#CCFBF1',
+        'light-on-tertiary-container': '#134E4A',
+        'light-error': '#B41340',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDADC',
+        'light-on-error-container': '#67001F',
+        'light-background': '#F7FAFF',
+        'light-on-background': '#0F172A',
+        'light-surface': '#F7FAFF',
+        'light-surface-dim': '#DCE6F7',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EFF4FF',
+        'light-surface-container': '#E6EEFF',
+        'light-surface-container-high': '#DCE6FA',
+        'light-surface-container-highest': '#D1DDF5',
+        'light-on-surface': '#0F172A',
+        'light-surface-variant': '#DCE8FF',
+        'light-on-surface-variant': '#334155',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#CBD5E1',
+        'light-inverse-surface': '#0F172A',
+        'light-inverse-on-surface': '#F1F5F9',
+        'light-inverse-primary': '#91A7FF',
+        'dark-primary': '#95AAFF',
+        'dark-on-primary': '#00247D',
+        'dark-primary-container': '#0C4DE8',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#51B0F6',
+        'dark-on-secondary': '#002D47',
+        'dark-secondary-container': '#006398',
+        'dark-on-secondary-container': '#F4F8FF',
+        'dark-tertiary': '#5EEAD4',
+        'dark-on-tertiary': '#042F2E',
+        'dark-tertiary-container': '#115E59',
+        'dark-on-tertiary-container': '#CCFBF1',
+        'dark-error': '#FF6E84',
+        'dark-on-error': '#490013',
+        'dark-error-container': '#A70138',
+        'dark-on-error-container': '#FFB2B9',
+        'dark-background': '#0B1120',
+        'dark-on-background': '#E2E8F0',
+        'dark-surface': '#0B1120',
+        'dark-surface-dim': '#0B1120',
+        'dark-surface-bright': '#1E293B',
+        'dark-surface-container-lowest': '#070B14',
+        'dark-surface-container-low': '#111827',
+        'dark-surface-container': '#1E293B',
+        'dark-surface-container-high': '#273549',
+        'dark-surface-container-highest': '#334155',
+        'dark-on-surface': '#E2E8F0',
+        'dark-surface-variant': '#1E293B',
+        'dark-on-surface-variant': '#CBD5E1',
+        'dark-outline': '#94A3B8',
+        'dark-outline-variant': '#334155',
+        'dark-inverse-surface': '#F8FAFC',
+        'dark-inverse-on-surface': '#1E293B',
+        'dark-inverse-primary': '#014AE5',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Bitter"', 'sans-serif'],
+        'headline': ['"Bitter"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-row w-full" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Persistent Left Navigation Rail (220px) -->
+    <aside class="w-[220px] shrink-0 min-h-[1024px] bg-light-surface-container-lowest border-r border-light-outline-variant flex flex-col justify-between p-gutter-md" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-lg">
+        <!-- Brand Mark -->
+        <div class="flex items-center gap-gutter-sm px-gutter-sm pt-gutter-xs">
+          <div class="w-8 h-8 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">explore</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-lg text-light-on-surface leading-none">Waymark</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant">Osobisty Atlas</span>
+          </div>
+        </div>
+
+        <!-- Primary Action -->
+        <a href="../activity-log/ActivityLog.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">upload_file</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Wgraj GPX</span>
+        </a>
+
+        <!-- Navigation Links -->
+        <nav aria-label="Nawigacja główna" class="flex flex-col gap-gutter-xs">
+          <a href="../personal-bests/PersonalBests.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">emoji_events</span>
+            <span>Rekordy życiowe</span>
+          </a>
+          <a href="AdventureMap.html" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded bg-light-surface-variant text-light-primary font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">map</span>
+            <span>Mapa przygód</span>
+          </a>
+          <a href="../activity-log/ActivityLog.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">route</span>
+            <span>Wgraj i dziennik</span>
+          </a>
+          <a href="../plans/Plans.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">event_note</span>
+            <span>Plany</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Solo Athlete Footer -->
+      <div class="pt-gutter-md border-t border-light-outline-variant flex items-center gap-gutter-sm px-gutter-xs">
+        <div class="w-8 h-8 rounded-full bg-light-surface-container text-light-primary border border-light-outline-variant flex items-center justify-center shrink-0">
+          <span class="font-label text-label-md">AM</span>
+        </div>
+        <div class="flex flex-col min-w-0">
+          <span class="font-label text-label-lg text-light-on-surface">Alex Mercer</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant">Dziennik solo · 2026</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Full-Bleed Map Workspace -->
+    <main class="flex-1 min-h-[1024px] relative bg-light-surface-container-low overflow-hidden flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <!-- Topographic Vector Map Canvas -->
+      <div class="relative flex-1 min-h-[760px] w-full bg-light-surface">
+        <!-- SVG Topographic Map -->
+        <svg id="topo-map" viewBox="0 0 1060 780" class="w-full h-full min-h-[760px] block select-none" aria-label="Interaktywna mapa przygód">
+          <defs>
+            <pattern id="grid-pattern" width="80" height="80" patternUnits="userSpaceOnUse">
+              <path d="M 80 0 L 0 0 0 80" fill="none" stroke="#DCE8FF" stroke-width="0.75"></path>
+            </pattern>
+          </defs>
+
+          <!-- Map Paper & Grid -->
+          <rect width="1060" height="780" fill="#F7FAFF"></rect>
+          <rect width="1060" height="780" fill="url(#grid-pattern)"></rect>
+
+          <!-- Subtle Topographic Contour Lines -->
+          <g fill="none" stroke="#DCE8FF" stroke-width="1.2">
+            <path d="M -40 160 C 120 120, 220 210, 380 180 C 540 150, 620 70, 780 110 C 900 140, 990 90, 1100 120"></path>
+            <path d="M -40 220 C 140 190, 260 270, 410 240 C 570 210, 650 130, 810 170 C 930 200, 1010 150, 1100 180"></path>
+            <path d="M -40 290 C 130 270, 290 340, 440 310 C 600 280, 680 210, 830 250 C 960 285, 1020 230, 1100 260"></path>
+            <path d="M 80 480 C 200 420, 310 510, 450 470 C 580 430, 700 520, 840 460 C 950 415, 1020 480, 1100 440"></path>
+            <path d="M 40 550 C 170 500, 290 590, 430 550 C 570 510, 690 600, 830 540 C 940 495, 1010 560, 1100 520"></path>
+            <path d="M 160 640 C 280 610, 390 670, 520 635 C 650 600, 760 675, 890 630"></path>
+            <!-- Summit Rings -->
+            <ellipse cx="320" cy="210" rx="75" ry="42"></ellipse>
+            <ellipse cx="320" cy="210" rx="45" ry="24"></ellipse>
+            <ellipse cx="640" cy="430" rx="95" ry="54"></ellipse>
+            <ellipse cx="640" cy="430" rx="58" ry="32"></ellipse>
+          </g>
+
+          <!-- River Feature (Columbia / Deschutes) -->
+          <path d="M -20 380 C 150 365, 290 410, 440 385 C 590 360, 720 390, 1080 345" fill="none" stroke="#BAE6FD" stroke-width="6" stroke-linecap="round" opacity="0.8"></path>
+
+          <!-- Map Coordinate & Peak Labels -->
+          <g fill="#64748B" font-family="Source Code Pro, monospace" font-size="11">
+            <text x="24" y="756">45.669° N, 121.890° W · CASCADE RANGE</text>
+            <text x="290" y="160">MT. HOOD · 3,429 m</text>
+            <text x="595" y="370">THREE SISTERS · 3,157 m</text>
+          </g>
+
+          <!-- Route Tracks (clickable) -->
+          <!-- Route 1: Cascade Locks Gravel Loop (Active by default) -->
+          <g class="route-track cursor-pointer" data-route-id="cascade-locks" onclick="selectRoute(&#39;cascade-locks&#39;)">
+            <path id="track-cascade-locks" d="M 140 340 C 190 270, 260 220, 325 235 C 390 250, 420 325, 360 365 C 300 405, 195 395, 140 340 Z" fill="none" stroke="#014AE5" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path>
+            <circle cx="140" cy="340" r="6" fill="#0F172A" stroke="#FFFFFF" stroke-width="2"></circle>
+            <circle cx="325" cy="235" r="5" fill="#014AE5" stroke="#FFFFFF" stroke-width="2"></circle>
+          </g>
+
+          <!-- Route 2: Deschutes River Bikepack -->
+          <g class="route-track cursor-pointer" data-route-id="deschutes-bikepack" onclick="selectRoute(&#39;deschutes-bikepack&#39;)">
+            <path id="track-deschutes-bikepack" d="M 460 390 C 510 430, 560 475, 620 460 C 680 445, 710 385, 745 350" fill="none" stroke="#0EA5E9" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 4" opacity="0.85"></path>
+            <circle cx="460" cy="390" r="5" fill="#006093" stroke="#FFFFFF" stroke-width="2"></circle>
+            <circle cx="745" cy="350" r="5" fill="#006093" stroke="#FFFFFF" stroke-width="2"></circle>
+          </g>
+
+          <!-- Route 3: McKenzie Pass Century -->
+          <g class="route-track cursor-pointer" data-route-id="mckenzie-pass" onclick="selectRoute(&#39;mckenzie-pass&#39;)">
+            <path id="track-mckenzie-pass" d="M 490 540 C 540 500, 610 495, 665 535 C 720 575, 770 595, 810 530 C 845 470, 760 430, 700 455" fill="none" stroke="#006093" stroke-width="3" stroke-linecap="round" opacity="0.75"></path>
+            <circle cx="490" cy="540" r="5" fill="#006093" stroke="#FFFFFF" stroke-width="2"></circle>
+          </g>
+
+          <!-- Route 4: Timberline Trail Run -->
+          <g class="route-track cursor-pointer" data-route-id="timberline-trail" onclick="selectRoute(&#39;timberline-trail&#39;)">
+            <path id="track-timberline-trail" d="M 275 210 C 305 180, 355 185, 365 215 C 375 245, 315 260, 285 235 Z" fill="none" stroke="#0F766E" stroke-width="3" stroke-linecap="round" opacity="0.85"></path>
+          </g>
+        </svg>
+
+        <!-- Floating Top Stat Bar + Sport Filter Pills -->
+        <header class="absolute top-gutter-lg left-gutter-lg right-[364px] z-20 flex flex-col gap-gutter-sm pointer-events-none">
+          <!-- Crisp 4-Metric Ribbon -->
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md px-gutter-lg py-gutter-md grid grid-cols-4 gap-gutter-md pointer-events-auto">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant">Dystans 2026</span>
+              <span class="font-mono text-mono-lg text-light-on-surface tabular-nums">3 482 km</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs border-l border-light-outline-variant pl-gutter-md">
+              <span class="font-label text-label-sm text-light-on-surface-variant">Przewyższenie</span>
+              <span class="font-mono text-mono-lg text-light-on-surface tabular-nums">+58 420 m</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs border-l border-light-outline-variant pl-gutter-md">
+              <span class="font-label text-label-sm text-light-on-surface-variant">Czas w ruchu</span>
+              <span class="font-mono text-mono-lg text-light-on-surface tabular-nums">164h 12m</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs border-l border-light-outline-variant pl-gutter-md">
+              <span class="font-label text-label-sm text-light-on-surface-variant">Przygody</span>
+              <span class="font-mono text-mono-lg text-light-primary tabular-nums">47 wpisów</span>
+            </div>
+          </div>
+
+          <!-- Sport Filter Chips -->
+          <div class="flex flex-wrap items-center gap-gutter-sm pointer-events-auto" role="group" aria-label="Filtruj mapę według dyscypliny">
+            <button data-component-id="chip-filter-selected" data-component-type="chip" data-component-variant="filter" type="button" aria-pressed="true" onclick="filterMapSport(&#39;all&#39;, this)" class="sport-chip inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded-full bg-light-primary text-light-on-primary border border-light-primary transition-colors duration-state-change cursor-pointer">
+              <span data-design-text-token="label-md" class="font-label text-label-md">Wszystkie</span>
+            </button>
+            <button data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" type="button" aria-pressed="false" onclick="filterMapSport(&#39;cycling&#39;, this)" class="sport-chip inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change cursor-pointer">
+              <span class="material-symbols-outlined text-[16px] text-light-primary" aria-hidden="true">directions_bike</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Rower</span>
+            </button>
+            <button data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" type="button" aria-pressed="false" onclick="filterMapSport(&#39;bikepacking&#39;, this)" class="sport-chip inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change cursor-pointer">
+              <span class="material-symbols-outlined text-[16px] text-light-primary" aria-hidden="true">luggage</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Bikepacking</span>
+            </button>
+            <button data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" type="button" aria-pressed="false" onclick="filterMapSport(&#39;trail&#39;, this)" class="sport-chip inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change cursor-pointer">
+              <span class="material-symbols-outlined text-[16px] text-light-primary" aria-hidden="true">hiking</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Pieszo</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- Bottom-Left Map Controls -->
+        <div class="absolute bottom-gutter-lg left-gutter-lg z-20 flex items-center gap-gutter-xs">
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Wyśrodkuj mapę na wybranej trasie" onclick="selectRoute(&#39;cascade-locks&#39;)" class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change cursor-pointer">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">my_location</span>
+          </button>
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Przełącz panel tras" onclick="toggleDrawer()" class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change cursor-pointer">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dock_to_left</span>
+          </button>
+        </div>
+
+        <!-- Bottom-Left Active Route Elevation Strip -->
+        <section id="elevation-strip" class="absolute bottom-gutter-lg left-[116px] right-[364px] z-20 bg-light-surface-container-lowest border border-light-outline-variant rounded-md px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs min-w-[200px]">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="w-2.5 h-2.5 rounded-full bg-accent shrink-0"></span>
+              <h2 id="active-route-title" class="font-headline text-title-md text-light-on-surface">Cascade Locks Gravel Loop</h2>
+            </div>
+            <p id="active-route-meta" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">114,2 km · +2 140 m · 5h 18m · 14 paź</p>
+          </div>
+          <!-- Mini SVG Elevation Profile -->
+          <div class="flex-1 h-12">
+            <svg viewBox="0 0 360 48" class="w-full h-12" preserveAspectRatio="none" aria-hidden="true">
+              <path id="elev-area" d="M0 44 L25 38 L60 32 L105 18 L145 10 L195 22 L240 14 L290 28 L330 36 L360 44 Z" fill="#CCE5FF" opacity="0.7"></path>
+              <path id="elev-line" d="M0 44 L25 38 L60 32 L105 18 L145 10 L195 22 L240 14 L290 28 L330 36 L360 44" fill="none" stroke="#014AE5" stroke-width="2"></path>
+            </svg>
+          </div>
+          <a href="../activity-log/ActivityLog.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change shrink-0">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Międzyczasy</span>
+          </a>
+        </section>
+
+        <!-- Collapsible Right Route Drawer -->
+        <aside id="route-drawer" class="absolute top-gutter-lg right-gutter-lg bottom-gutter-lg w-[328px] z-20 bg-light-surface-container-lowest border border-light-outline-variant rounded-md flex flex-col overflow-hidden">
+          <div class="px-gutter-lg py-gutter-md border-b border-light-outline-variant flex items-center justify-between">
+            <div>
+              <h1 class="font-headline text-title-lg text-light-on-surface">Ostatnie przygody</h1>
+              <p class="font-label text-label-sm text-light-on-surface-variant">Kliknij trasę, aby podejrzeć na mapie</p>
+            </div>
+            <button type="button" aria-label="Zwiń panel" onclick="toggleDrawer()" class="inline-flex items-center justify-center w-8 h-8 rounded hover:bg-light-surface-container-low text-light-on-surface-variant cursor-pointer">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_right</span>
+            </button>
+          </div>
+
+          <div class="flex-1 overflow-y-auto p-gutter-md flex flex-col gap-gutter-sm">
+            <!-- Route Card 1 -->
+            <div role="button" tabindex="0" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" data-sport="cycling" data-route="cascade-locks" onclick="selectRoute(&#39;cascade-locks&#39;)" class="route-card bg-light-surface-container-low border border-light-primary rounded-md p-gutter-md flex flex-col gap-gutter-xs transition-colors duration-state-change cursor-pointer">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Cascade Locks Gravel Loop</h3>
+                <span class="px-gutter-sm py-0.5 rounded-sm bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">PR</span>
+              </header>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">14 paź 2026 · Rower (gravel)</p>
+              <div class="flex items-baseline gap-gutter-md pt-gutter-xs">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">114,2 km</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">+2 140 m</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">5h 18m</span>
+              </div>
+              <div class="pt-gutter-xs mt-gutter-xs border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm" onclick="event.stopPropagation()">
+                <span class="media-count font-label text-label-sm text-light-on-surface-variant">2 zdjęcia</span>
+                <button type="button" onclick="openMediaModal(&#39;cascade-locks&#39;, &#39;Cascade Locks Gravel Loop&#39;)" class="inline-flex items-center gap-1 font-label text-label-sm text-light-primary hover:underline cursor-pointer">
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">add_photo_alternate</span>
+                  <span>Dodaj media</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Route Card 2 -->
+            <div role="button" tabindex="0" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" data-sport="bikepacking" data-route="deschutes-bikepack" onclick="selectRoute(&#39;deschutes-bikepack&#39;)" class="route-card bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary rounded-md p-gutter-md flex flex-col gap-gutter-xs transition-colors duration-state-change cursor-pointer">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Deschutes River Bikepack</h3>
+              </header>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">03 paź 2026 · Bikepacking</p>
+              <div class="flex items-baseline gap-gutter-md pt-gutter-xs">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">142,0 km</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">+1 890 m</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">8h 42m</span>
+              </div>
+              <div class="pt-gutter-xs mt-gutter-xs border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm" onclick="event.stopPropagation()">
+                <span class="media-count font-label text-label-sm text-light-on-surface-variant">4 zdjęcia</span>
+                <button type="button" onclick="openMediaModal(&#39;deschutes-bikepack&#39;, &#39;Deschutes River Bikepack&#39;)" class="inline-flex items-center gap-1 font-label text-label-sm text-light-primary hover:underline cursor-pointer">
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">add_photo_alternate</span>
+                  <span>Dodaj media</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Route Card 3 -->
+            <div role="button" tabindex="0" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" data-sport="cycling" data-route="mckenzie-pass" onclick="selectRoute(&#39;mckenzie-pass&#39;)" class="route-card bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary rounded-md p-gutter-md flex flex-col gap-gutter-xs transition-colors duration-state-change cursor-pointer">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">McKenzie Pass Century</h3>
+                <span class="px-gutter-sm py-0.5 rounded-sm bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">PR</span>
+              </header>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">19 wrz 2026 · Rower (szosa)</p>
+              <div class="flex items-baseline gap-gutter-md pt-gutter-xs">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">168,4 km</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">+2 810 m</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">6h 54m</span>
+              </div>
+              <div class="pt-gutter-xs mt-gutter-xs border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm" onclick="event.stopPropagation()">
+                <span class="media-count font-label text-label-sm text-light-on-surface-variant">Brak mediów</span>
+                <button type="button" onclick="openMediaModal(&#39;mckenzie-pass&#39;, &#39;McKenzie Pass Century&#39;)" class="inline-flex items-center gap-1 font-label text-label-sm text-light-primary hover:underline cursor-pointer">
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">add_photo_alternate</span>
+                  <span>Dodaj media</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Route Card 4 -->
+            <div role="button" tabindex="0" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" data-sport="trail" data-route="timberline-trail" onclick="selectRoute(&#39;timberline-trail&#39;)" class="route-card bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary rounded-md p-gutter-md flex flex-col gap-gutter-xs transition-colors duration-state-change cursor-pointer">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Timberline Trail Run</h3>
+              </header>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">06 wrz 2026 · Pieszo (bieg górski)</p>
+              <div class="flex items-baseline gap-gutter-md pt-gutter-xs">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">34,6 km</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">+1 420 m</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">4h 05m</span>
+              </div>
+              <div class="pt-gutter-xs mt-gutter-xs border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm" onclick="event.stopPropagation()">
+                <span class="media-count font-label text-label-sm text-light-on-surface-variant">1 zdjęcie</span>
+                <button type="button" onclick="openMediaModal(&#39;timberline-trail&#39;, &#39;Timberline Trail Run&#39;)" class="inline-flex items-center gap-1 font-label text-label-sm text-light-primary hover:underline cursor-pointer">
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">add_photo_alternate</span>
+                  <span>Dodaj media</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <!-- Interactive Add Media Modal -->
+  <div id="media-modal" hidden class="fixed inset-0 z-50 bg-light-on-surface/40 flex items-center justify-center p-gutter-xl" role="dialog" aria-modal="true" aria-labelledby="media-modal-title">
+    <div class="w-full max-w-[520px] bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+      <header class="flex items-start justify-between gap-gutter-md">
+        <div>
+          <h2 id="media-modal-title" class="font-headline text-headline-md text-light-on-surface">Dodaj media</h2>
+          <p id="media-modal-subtitle" class="font-body text-body-md text-light-on-surface-variant">Cascade Locks Gravel Loop</p>
+        </div>
+        <button type="button" onclick="closeMediaModal()" aria-label="Zamknij okno" class="w-8 h-8 rounded flex items-center justify-center text-light-on-surface-variant hover:bg-light-surface-container-low cursor-pointer">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+        </button>
+      </header>
+
+      <label for="modal-media-input" class="border border-dashed border-light-outline rounded-md bg-light-surface-container-low p-gutter-lg flex flex-col items-center justify-center gap-gutter-xs text-center cursor-pointer hover:border-light-primary transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[28px] text-light-primary" aria-hidden="true">add_photo_alternate</span>
+        <span class="font-title text-title-md text-light-on-surface">Upuść zdjęcia lub wideo tutaj</span>
+        <span id="modal-file-hint" class="font-body text-body-md text-light-on-surface-variant">Obsługuje JPG, PNG, HEIC, MP4, MOV</span>
+        <input id="modal-media-input" type="file" accept="image/*,video/*" multiple onchange="stageModalFiles(this)" class="sr-only">
+      </label>
+
+      <footer class="flex items-center justify-end gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+        <button type="button" onclick="closeMediaModal()" class="px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low font-label text-label-lg cursor-pointer">Anuluj</button>
+        <button type="button" onclick="saveModalMedia()" class="px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-lg cursor-pointer">Zapisz media</button>
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    const ROUTE_DATA = {
+      'cascade-locks': {
+        title: 'Cascade Locks Gravel Loop',
+        meta: '114,2 km · +2 140 m · 5h 18m · 14 paź',
+        area: 'M0 44 L25 38 L60 32 L105 18 L145 10 L195 22 L240 14 L290 28 L330 36 L360 44 Z',
+        line: 'M0 44 L25 38 L60 32 L105 18 L145 10 L195 22 L240 14 L290 28 L330 36 L360 44'
+      },
+      'deschutes-bikepack': {
+        title: 'Deschutes River Bikepack',
+        meta: '142,0 km · +1 890 m · 8h 42m · 03 paź',
+        area: 'M0 44 L45 40 L90 35 L140 28 L195 24 L250 18 L305 22 L360 44 Z',
+        line: 'M0 44 L45 40 L90 35 L140 28 L195 24 L250 18 L305 22 L360 44'
+      },
+      'mckenzie-pass': {
+        title: 'McKenzie Pass Century',
+        meta: '168,4 km · +2 810 m · 6h 54m · 19 wrz',
+        area: 'M0 44 L50 34 L100 22 L160 8 L210 12 L270 26 L320 34 L360 44 Z',
+        line: 'M0 44 L50 34 L100 22 L160 8 L210 12 L270 26 L320 34 L360 44'
+      },
+      'timberline-trail': {
+        title: 'Timberline Trail Run',
+        meta: '34,6 km · +1 420 m · 4h 05m · 06 wrz',
+        area: 'M0 44 L35 28 L80 12 L130 22 L180 6 L230 18 L290 30 L360 44 Z',
+        line: 'M0 44 L35 28 L80 12 L130 22 L180 6 L230 18 L290 30 L360 44'
+      }
+    };
+
+    let activeMediaRouteId = null;
+    let stagedMediaCount = 0;
+
+    function openMediaModal(routeId, routeTitle) {
+      activeMediaRouteId = routeId;
+      stagedMediaCount = 0;
+      document.getElementById('media-modal-subtitle').textContent = routeTitle;
+      document.getElementById('modal-file-hint').textContent = 'Obsługuje JPG, PNG, HEIC, MP4, MOV';
+      document.getElementById('modal-media-input').value = '';
+      document.getElementById('media-modal').hidden = false;
+    }
+
+    function closeMediaModal() {
+      document.getElementById('media-modal').hidden = true;
+      activeMediaRouteId = null;
+      stagedMediaCount = 0;
+    }
+
+    function stageModalFiles(input) {
+      if (!input.files || input.files.length === 0) return;
+      stagedMediaCount = input.files.length;
+      const names = Array.from(input.files).map((f) => f.name).join(', ');
+      document.getElementById('modal-file-hint').textContent = `Wybrano (${stagedMediaCount}): ${names}`;
+    }
+
+    function saveModalMedia() {
+      if (activeMediaRouteId && stagedMediaCount > 0) {
+        const card = document.querySelector(`.route-card[data-route="${activeMediaRouteId}"]`);
+        if (card) {
+          const countEl = card.querySelector('.media-count');
+          const existing = parseInt(countEl.textContent, 10) || 0;
+          const total = existing + stagedMediaCount;
+          countEl.textContent = `${total} ${total === 1 ? 'plik' : total < 5 ? 'pliki' : 'plików'}`;
+          countEl.classList.remove('text-light-on-surface-variant');
+          countEl.classList.add('text-light-primary', 'font-medium');
+        }
+      }
+      closeMediaModal();
+    }
+
+    function selectRoute(id) {
+      const info = ROUTE_DATA[id];
+      if (!info) return;
+      document.getElementById('active-route-title').textContent = info.title;
+      document.getElementById('active-route-meta').textContent = info.meta;
+      document.getElementById('elev-area').setAttribute('d', info.area);
+      document.getElementById('elev-line').setAttribute('d', info.line);
+
+      document.querySelectorAll('.route-track path').forEach((p) => {
+        const isMatch = p.id === 'track-' + id;
+        p.setAttribute('stroke', isMatch ? '#014AE5' : '#006093');
+        p.setAttribute('stroke-width', isMatch ? '4' : '2.5');
+        p.setAttribute('opacity', isMatch ? '1' : '0.45');
+      });
+
+      document.querySelectorAll('.route-card').forEach((card) => {
+        const active = card.getAttribute('data-route') === id;
+        card.classList.toggle('bg-light-surface-container-low', active);
+        card.classList.toggle('bg-light-surface-container-lowest', !active);
+        card.classList.toggle('border-light-primary', active);
+        card.classList.toggle('border-light-outline-variant', !active);
+      });
+    }
+
+    function filterMapSport(sport, btn) {
+      document.querySelectorAll('.sport-chip').forEach((chip) => {
+        chip.setAttribute('aria-pressed', 'false');
+        chip.classList.remove('bg-light-primary', 'text-light-on-primary', 'border-light-primary');
+        chip.classList.add('bg-light-surface-container-lowest', 'text-light-on-surface', 'border-light-outline-variant');
+      });
+      btn.setAttribute('aria-pressed', 'true');
+      btn.classList.add('bg-light-primary', 'text-light-on-primary', 'border-light-primary');
+      btn.classList.remove('bg-light-surface-container-lowest', 'text-light-on-surface', 'border-light-outline-variant');
+
+      document.querySelectorAll('.route-card').forEach((card) => {
+        const show = sport === 'all' || card.getAttribute('data-sport') === sport;
+        card.hidden = !show;
+      });
+    }
+
+    function toggleDrawer() {
+      const drawer = document.getElementById('route-drawer');
+      drawer.hidden = !drawer.hidden;
+    }
+  </script>
+
+
+</body></html>
