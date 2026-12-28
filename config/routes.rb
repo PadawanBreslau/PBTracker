@@ -1,5 +1,23 @@
 Rails.application.routes.draw do
+  devise_for :accounts, path: "", path_names: { sign_in: "login", sign_out: "logout" },
+                        controllers: { sessions: "accounts/sessions" }, skip: [ :registrations, :passwords ]
   root "home#index"
+  get "map", to: "home#map"
+  resources :plans, only: [ :index, :show ]
+
+  namespace :api do
+    namespace :v1 do
+      resources :adventures, only: [ :index, :show, :create, :update, :destroy ] do
+        post :media, to: "media#create", as: :upload_media
+        get "media/:attachment_id", to: "media#show", as: :media
+        delete "media/:attachment_id", to: "media#destroy", as: :remove_media
+      end
+      resources :plans, only: [ :index, :show, :create, :update, :destroy ] do
+        post :complete, on: :member
+      end
+      get :stats, to: "stats#index"
+    end
+  end
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.

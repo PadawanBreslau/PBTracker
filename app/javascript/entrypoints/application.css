@@ -1,4 +1,6 @@
+@import url("https://fonts.googleapis.com/css2?family=Bitter:wght@600;700&family=Commissioner:wght@400;500;600;700&family=Source+Code+Pro:wght@500;600&display=swap");
 @import "tailwindcss";
+@import "../styles/waymark.css";
 
 @plugin "@tailwindcss/typography";
 @plugin "@tailwindcss/forms";
