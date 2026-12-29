@@ -162,9 +162,16 @@ export function RouteMap({
           context.roundRect(1, 1, 46, 34, 9)
           context.fill()
           context.stroke()
-          instance.addImage("kilometer-badge", context.getImageData(0, 0, 48, 36), {
-            pixelRatio: 2,
-          })
+          instance.addImage(
+            "kilometer-badge",
+            context.getImageData(0, 0, 48, 36),
+            {
+              pixelRatio: 2,
+              stretchX: [[20, 28]],
+              stretchY: [[14, 22]],
+              content: [10, 8, 38, 28],
+            },
+          )
         }
         instance.addLayer({
           id: "kilometers",
