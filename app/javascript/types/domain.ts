@@ -60,4 +60,5 @@ export interface Stats {
     highest: { adventure: Adventure; elevation: number } | null
   }
   monthly: { month: string; distance: number; elevation_gain: number }[]
+  progression: { date: string; distance: number; elevation_gain: number }[]
 }

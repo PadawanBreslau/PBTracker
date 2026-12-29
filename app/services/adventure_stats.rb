@@ -6,7 +6,7 @@ class AdventureStats
   end
 
   def as_json(*)
-    { summary: summary, records: records, monthly: monthly }
+    { summary: summary, records: records, monthly: monthly, progression: progression }
   end
 
   private
@@ -40,6 +40,16 @@ class AdventureStats
       entries = @adventures.select { |adventure| adventure.start_date.year == Date.current.year && adventure.start_date.month == month }
       { month: Date.new(Date.current.year, month, 1).strftime("%Y-%m"),
         distance: entries.sum(&:distance).to_f.round(1), elevation_gain: entries.sum(&:elevation_gain).to_f.round }
+    end
+  end
+
+  def progression
+    best_distance = 0.0
+    best_climb = 0
+    @adventures.reverse_each.map do |adventure|
+      best_distance = [ best_distance, adventure.distance.to_f ].max
+      best_climb = [ best_climb, adventure.elevation_gain.to_i ].max
+      { date: adventure.start_date.iso8601, distance: best_distance.round(1), elevation_gain: best_climb }
     end
   end
 end

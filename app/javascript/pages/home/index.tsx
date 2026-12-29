@@ -131,6 +131,94 @@ function MonthlyChart({ months }: { months: Stats["monthly"] }) {
   )
 }
 
+function ProgressionCard({ points }: { points: Stats["progression"] }) {
+  const canvas = useRef<HTMLCanvasElement>(null)
+  const [mode, setMode] = useState<"distance" | "elevation_gain">("distance")
+  const best = points.at(-1)?.[mode] ?? 0
+
+  useEffect(() => {
+    if (!canvas.current) return
+    const milestones = points.filter(
+      (point, index) => index === 0 || point[mode] > points[index - 1][mode],
+    )
+    const chart = new Chart(canvas.current, {
+      type: "bar",
+      data: {
+        labels: milestones.map((point) => date(point.date)),
+        datasets: [
+          {
+            data: milestones.map((point) => point[mode]),
+            backgroundColor: "#014AE5",
+            hoverBackgroundColor: "#0EA5E9",
+            borderRadius: 4,
+            maxBarThickness: 24,
+          },
+        ],
+      },
+      options: {
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              label: (item) =>
+                mode === "distance"
+                  ? distance(item.parsed.y ?? 0)
+                  : elevation(item.parsed.y ?? 0),
+            },
+          },
+        },
+        scales: {
+          x: { grid: { display: false }, ticks: { maxTicksLimit: 3 } },
+          y: {
+            beginAtZero: true,
+            grid: { color: "#E6EEFF" },
+            ticks: { maxTicksLimit: 4 },
+          },
+        },
+      },
+    })
+    return () => chart.destroy()
+  }, [points, mode])
+
+  return (
+    <article className="record-card progression-card">
+      <header>
+        <div>
+          <h3>Postęp rekordów życiowych</h3>
+          <p>Nowe rekordy na przestrzeni czasu</p>
+        </div>
+      </header>
+      <div className="chips" role="group" aria-label="Rodzaj rekordu">
+        <button
+          className={mode === "distance" ? "chip selected" : "chip"}
+          aria-pressed={mode === "distance"}
+          onClick={() => setMode("distance")}
+        >
+          Dystans
+        </button>
+        <button
+          className={mode === "elevation_gain" ? "chip selected" : "chip"}
+          aria-pressed={mode === "elevation_gain"}
+          onClick={() => setMode("elevation_gain")}
+        >
+          Podjazd
+        </button>
+      </div>
+      <strong className="record-value">
+        {mode === "distance" ? distance(best) : elevation(best)}
+      </strong>
+      <div className="progression-chart">
+        <canvas
+          ref={canvas}
+          role="img"
+          aria-label={`Postęp rekordu: ${mode === "distance" ? "dystans" : "podjazd"}`}
+        />
+      </div>
+    </article>
+  )
+}
+
 export default function Home({ stats }: { stats: Stats }) {
   const [filter, setFilter] = useState<Discipline | "all">("all")
   const [shown, setShown] = useState(stats)
@@ -148,7 +236,7 @@ export default function Home({ stats }: { stats: Stats }) {
   }, [filter, stats])
 
   const display = filter === "all" ? stats : shown
-  const { longest, climbing, highest } = display.records
+  const { longest, climbing } = display.records
 
   return (
     <AppLayout active="home" onUpload={() => setUpload(true)}>
@@ -209,11 +297,7 @@ export default function Home({ stats }: { stats: Stats }) {
             adventure={climbing}
             value={elevation(climbing?.elevation_gain ?? 0)}
           />
-          <RecordCard
-            title="Najwyższy punkt"
-            adventure={highest?.adventure ?? null}
-            value={highest ? `${highest.elevation} m` : "—"}
-          />
+          <ProgressionCard points={display.progression} />
         </div>
       ) : (
         <div className="empty-state">
