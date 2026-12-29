@@ -142,15 +142,17 @@ function ProgressionCard({ points }: { points: Stats["progression"] }) {
       type: "line",
       data: {
         labels: points.map((point) => date(point.date)),
-        datasets: [{
-          data: points.map((point) => point[mode]),
-          borderColor: "#014AE5",
-          backgroundColor: "#CCE5FF",
-          fill: true,
-          stepped: true,
-          pointRadius: points.length > 24 ? 0 : 2,
-          tension: 0,
-        }],
+        datasets: [
+          {
+            data: points.map((point) => point[mode]),
+            borderColor: "#014AE5",
+            backgroundColor: "#CCE5FF",
+            fill: true,
+            stepped: true,
+            pointRadius: points.length > 24 ? 0 : 2,
+            tension: 0,
+          },
+        ],
       },
       options: {
         maintainAspectRatio: false,
@@ -158,15 +160,20 @@ function ProgressionCard({ points }: { points: Stats["progression"] }) {
           legend: { display: false },
           tooltip: {
             callbacks: {
-              label: (item) => mode === "distance"
-                ? distance(item.parsed.y ?? 0)
-                : elevation(item.parsed.y ?? 0),
+              label: (item) =>
+                mode === "distance"
+                  ? distance(item.parsed.y ?? 0)
+                  : elevation(item.parsed.y ?? 0),
             },
           },
         },
         scales: {
           x: { grid: { display: false }, ticks: { maxTicksLimit: 3 } },
-          y: { beginAtZero: true, grid: { color: "#E6EEFF" }, ticks: { maxTicksLimit: 4 } },
+          y: {
+            beginAtZero: true,
+            grid: { color: "#E6EEFF" },
+            ticks: { maxTicksLimit: 4 },
+          },
         },
       },
     })
@@ -182,12 +189,30 @@ function ProgressionCard({ points }: { points: Stats["progression"] }) {
         </div>
       </header>
       <div className="chips" role="group" aria-label="Rodzaj rekordu">
-        <button className={mode === "distance" ? "chip selected" : "chip"} aria-pressed={mode === "distance"} onClick={() => setMode("distance")}>Dystans</button>
-        <button className={mode === "elevation_gain" ? "chip selected" : "chip"} aria-pressed={mode === "elevation_gain"} onClick={() => setMode("elevation_gain")}>Podjazd</button>
+        <button
+          className={mode === "distance" ? "chip selected" : "chip"}
+          aria-pressed={mode === "distance"}
+          onClick={() => setMode("distance")}
+        >
+          Dystans
+        </button>
+        <button
+          className={mode === "elevation_gain" ? "chip selected" : "chip"}
+          aria-pressed={mode === "elevation_gain"}
+          onClick={() => setMode("elevation_gain")}
+        >
+          Podjazd
+        </button>
       </div>
-      <strong className="record-value">{mode === "distance" ? distance(best) : elevation(best)}</strong>
+      <strong className="record-value">
+        {mode === "distance" ? distance(best) : elevation(best)}
+      </strong>
       <div className="progression-chart">
-        <canvas ref={canvas} role="img" aria-label={`Postęp rekordu: ${mode === "distance" ? "dystans" : "podjazd"}`} />
+        <canvas
+          ref={canvas}
+          role="img"
+          aria-label={`Postęp rekordu: ${mode === "distance" ? "dystans" : "podjazd"}`}
+        />
       </div>
     </article>
   )

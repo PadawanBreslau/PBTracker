@@ -13,6 +13,50 @@ export interface MappedRoute {
   track_points?: TrackPoint[][]
 }
 
+function kilometersBetween(a: TrackPoint, b: TrackPoint) {
+  const radians = Math.PI / 180
+  const latitude = (b.lat - a.lat) * radians
+  const longitude = (b.lon - a.lon) * radians
+  const arc =
+    Math.sin(latitude / 2) ** 2 +
+    Math.cos(a.lat * radians) *
+      Math.cos(b.lat * radians) *
+      Math.sin(longitude / 2) ** 2
+  return 12742 * Math.asin(Math.sqrt(arc))
+}
+
+function kilometerMarks(routes: MappedRoute[]) {
+  return routes.flatMap((route) => {
+    const features = []
+    let traveled = 0
+    let next = 1
+    for (const segment of route.track_points ?? []) {
+      for (let index = 1; index < segment.length; index++) {
+        const start = segment[index - 1]
+        const end = segment[index]
+        const length = kilometersBetween(start, end)
+        while (next <= traveled + length) {
+          const fraction = (next - traveled) / length
+          features.push({
+            type: "Feature" as const,
+            properties: { km: next, label: `${next} km` },
+            geometry: {
+              type: "Point" as const,
+              coordinates: [
+                start.lon + (end.lon - start.lon) * fraction,
+                start.lat + (end.lat - start.lat) * fraction,
+              ],
+            },
+          })
+          next++
+        }
+        traveled += length
+      }
+    }
+    return features
+  })
+}
+
 export function RouteMap({
   routes,
   selectedId,
@@ -98,6 +142,41 @@ export function RouteMap({
             "line-opacity": 0.9,
           },
         })
+        const markedRoutes = selectedId
+          ? routes.filter((route) => route.id === selectedId)
+          : routes
+        const marks = kilometerMarks(markedRoutes)
+        instance.addSource("kilometers", {
+          type: "geojson",
+          data: { type: "FeatureCollection", features: marks },
+        })
+        instance.addLayer({
+          id: "kilometers",
+          type: "symbol",
+          source: "kilometers",
+          layout: {
+            "text-field": ["get", "label"],
+            "text-size": 11,
+            "text-allow-overlap": false,
+            "text-offset": [0, -1],
+          },
+          paint: {
+            "text-color": "#003351",
+            "text-halo-color": "#FFFFFF",
+            "text-halo-width": 2,
+          },
+        })
+        const updateMarks = () => {
+          const spacing =
+            instance.getZoom() >= 12 ? 1 : instance.getZoom() >= 10 ? 5 : 10
+          instance.setFilter("kilometers", [
+            "==",
+            ["%", ["get", "km"], spacing],
+            0,
+          ])
+        }
+        instance.on("zoomend", updateMarks)
+        updateMarks()
         instance.on("click", "routes", (event) => {
           const id = Number(event.features?.[0]?.properties?.id)
           if (Number.isFinite(id)) onSelect?.(id)
