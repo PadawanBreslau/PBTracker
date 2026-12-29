@@ -151,25 +151,25 @@ export function RouteMap({
           data: { type: "FeatureCollection", features: marks },
         })
         const badge = document.createElement("canvas")
-        badge.width = 48
-        badge.height = 36
+        badge.width = 40
+        badge.height = 28
         const context = badge.getContext("2d")
         if (context) {
           context.fillStyle = "#FFFFFF"
-          context.strokeStyle = "#CBD5E1"
+          context.strokeStyle = "#64748B"
           context.lineWidth = 2
           context.beginPath()
-          context.roundRect(1, 1, 46, 34, 9)
+          context.roundRect(1, 1, 38, 26, 6)
           context.fill()
           context.stroke()
           instance.addImage(
             "kilometer-badge",
-            context.getImageData(0, 0, 48, 36),
+            context.getImageData(0, 0, 40, 28),
             {
               pixelRatio: 2,
-              stretchX: [[20, 28]],
-              stretchY: [[14, 22]],
-              content: [10, 8, 38, 28],
+              stretchX: [[16, 24]],
+              stretchY: [[10, 18]],
+              content: [7, 5, 33, 23],
             },
           )
         }
@@ -180,7 +180,7 @@ export function RouteMap({
           layout: {
             "icon-image": "kilometer-badge",
             "icon-text-fit": "both",
-            "icon-text-fit-padding": [4, 8, 4, 8],
+            "icon-text-fit-padding": [1, 3, 1, 3],
             "text-field": ["get", "label"],
             "text-size": 11,
             "text-allow-overlap": false,
