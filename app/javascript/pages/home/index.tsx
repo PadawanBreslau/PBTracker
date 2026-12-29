@@ -138,19 +138,20 @@ function ProgressionCard({ points }: { points: Stats["progression"] }) {
 
   useEffect(() => {
     if (!canvas.current) return
+    const milestones = points.filter(
+      (point, index) => index === 0 || point[mode] > points[index - 1][mode],
+    )
     const chart = new Chart(canvas.current, {
-      type: "line",
+      type: "bar",
       data: {
-        labels: points.map((point) => date(point.date)),
+        labels: milestones.map((point) => date(point.date)),
         datasets: [
           {
-            data: points.map((point) => point[mode]),
-            borderColor: "#014AE5",
-            backgroundColor: "#CCE5FF",
-            fill: true,
-            stepped: true,
-            pointRadius: points.length > 24 ? 0 : 2,
-            tension: 0,
+            data: milestones.map((point) => point[mode]),
+            backgroundColor: "#014AE5",
+            hoverBackgroundColor: "#0EA5E9",
+            borderRadius: 4,
+            maxBarThickness: 24,
           },
         ],
       },
@@ -185,7 +186,7 @@ function ProgressionCard({ points }: { points: Stats["progression"] }) {
       <header>
         <div>
           <h3>Postęp rekordów życiowych</h3>
-          <p>Najlepszy wynik na przestrzeni czasu</p>
+          <p>Nowe rekordy na przestrzeni czasu</p>
         </div>
       </header>
       <div className="chips" role="group" aria-label="Rodzaj rekordu">

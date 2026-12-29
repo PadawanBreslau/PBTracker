@@ -150,20 +150,36 @@ export function RouteMap({
           type: "geojson",
           data: { type: "FeatureCollection", features: marks },
         })
+        const badge = document.createElement("canvas")
+        badge.width = 48
+        badge.height = 36
+        const context = badge.getContext("2d")
+        if (context) {
+          context.fillStyle = "#FFFFFF"
+          context.strokeStyle = "#CBD5E1"
+          context.lineWidth = 2
+          context.beginPath()
+          context.roundRect(1, 1, 46, 34, 9)
+          context.fill()
+          context.stroke()
+          instance.addImage("kilometer-badge", context.getImageData(0, 0, 48, 36), {
+            pixelRatio: 2,
+          })
+        }
         instance.addLayer({
           id: "kilometers",
           type: "symbol",
           source: "kilometers",
           layout: {
+            "icon-image": "kilometer-badge",
+            "icon-text-fit": "both",
+            "icon-text-fit-padding": [4, 8, 4, 8],
             "text-field": ["get", "label"],
             "text-size": 11,
             "text-allow-overlap": false,
-            "text-offset": [0, -1],
           },
           paint: {
             "text-color": "#003351",
-            "text-halo-color": "#FFFFFF",
-            "text-halo-width": 2,
           },
         })
         const updateMarks = () => {
